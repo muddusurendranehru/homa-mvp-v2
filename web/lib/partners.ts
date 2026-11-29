@@ -34,4 +34,14 @@ export const PARTNERS: Partner[] = [
     phone: "9849795955",
     mapsUrl: "https://www.google.com/maps?q=18.757422,79.505778",
   },
+    {
+    id: "chenna-krishna-kadapa",
+    type: "doctor",
+    name: "Dr. S. Chenna Krishna, MBBS, DPM",
+    clinic: "Psychiatry · Kadapa",
+    area: "Kadapa",
+    state: "Andhra Pradesh",
+    phone: "8309063578",
+    mapsUrl: "https://www.google.com/maps?q=14.475673,78.824398",
+  },
 ];
