@@ -24,4 +24,14 @@ export const PARTNERS: Partner[] = [
     phone: "9345422147",
     mapsUrl: "https://www.google.com/maps?q=12.5401944,78.3558333",
   },
+    {
+    id: "surendra-nehru-hospital",
+    type: "doctor",
+    name: "Dr. Muddu Surendra Nehru, MD",
+    clinic: "Surendra Nehru Hospital · HOMA Clinics",
+    area: "GDK Bus Station Rd, Godavarikhani",
+    state: "Telangana",
+    phone: "9849795955",
+    mapsUrl: "https://www.google.com/maps?q=18.757422,79.505778",
+  },
 ];
