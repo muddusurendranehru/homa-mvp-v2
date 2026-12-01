@@ -17,6 +17,8 @@ import PatientCommunitiesSection from "@/components/PatientCommunitiesSection";
 import HomeHealthHubSection from "@/components/HomeHealthHubSection";
 import PourYourDataPrescriptionSection from "@/components/PourYourDataPrescriptionSection";
 import CaseResultsSection from "@/components/CaseResultsSection";
+import ValueProposition from "@/components/ValueProposition";
+import FreeChecksGrid from "@/components/FreeChecksGrid";
 
 function bookWhatsAppHref(title: string) {
   return `https://wa.me/919963721999?text=${encodeURIComponent(`I WANT THE BOOK: ${title}`)}`;
@@ -254,6 +256,8 @@ export default function HomePageClient() {
       <HomeFadeIn />
       {/* HOME HERO START */}
       <HomeHero />
+      <ValueProposition />
+            <FreeChecksGrid />
       <FreeHealthTools />
       <WhyHomaVideos />
       <OldVsNewModel />
