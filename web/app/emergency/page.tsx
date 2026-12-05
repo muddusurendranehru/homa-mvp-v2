@@ -12,6 +12,21 @@ export const metadata: Metadata = {
 const cardClass =
   'rounded-2xl border border-slate-200 bg-white p-6 shadow-md';
 
+const NEARBY_HOSPITALS = [
+  {
+    name: 'Premier Hospital — Mehdipatnam (Nala Nagar)',
+    address: 'Khader Bagh Road, Mehdipatnam, Hyderabad',
+    phone: '7330831414',
+    map: 'https://www.google.com/maps?q=17.391625,78.426977',
+  },
+  {
+    name: 'Premier Super Specialty Hospital, Kokapet',
+    address: 'Mungi Chandra Reddy Circle, Golden Mile Rd, Kokapet, Hyderabad, Telangana',
+    phone: '9154765628',
+    map: 'https://www.google.com/maps/search/Premier+Super+Specialty+Hospital+Golden+Mile+Rd+Kokapet+Hyderabad',
+  },
+];
+
 export default function EmergencyPage() {
   return (
     <AppShell>
@@ -111,6 +126,34 @@ export default function EmergencyPage() {
             home remedies alone.
           </p>
         </article>
+
+        <section className={cardClass} aria-labelledby="nearby-hospitals">
+          <h2 id="nearby-hospitals" className="text-lg font-bold text-slate-900">Nearby Hospitals — Hyderabad</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {NEARBY_HOSPITALS.map((hospital) => (
+              <article key={hospital.phone} className="rounded-xl border border-slate-200 p-4">
+                <h3 className="text-base font-bold text-slate-900">{hospital.name}</h3>
+                <p className="mt-1 text-sm text-slate-600">{hospital.address}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <a
+                    href={`tel:+91${hospital.phone}`}
+                    className="inline-flex items-center rounded-xl bg-slate-900 px-3 py-2 text-sm font-bold text-white"
+                  >
+                    Call
+                  </a>
+                  <a
+                    href={hospital.map}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-xl bg-[#0E7C7B] px-3 py-2 text-sm font-bold text-white"
+                  >
+                    Google Map
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <p className="border-t border-slate-300 pt-4 text-xs leading-relaxed text-slate-500">
           <strong>Disclaimer:</strong> This page is first-aid education only. It does not diagnose conditions, replace
