@@ -60,8 +60,8 @@ export default function JoinHoma() {
             <h2>{t.title}</h2>
             <p className="jh-who">{t.who}</p>
             <ul>{t.gives.map((g) => <li key={g}>{g}</li>)}</ul>
-            <a className="jh-btn" target="_blank" rel="noopener noreferrer"
-               href={FORM_URL}>Join Now (Free)</a>
+            <a className="jh-btn"
+               href="/doctor-interest">Join Now (Free)</a>
             <div style={{marginTop: '8px', fontSize: '13px', textAlign: 'center'}}>
             <a href={`https://wa.me/${WA}?text=${encodeURIComponent(t.msg)}`} target="_blank" rel="noopener noreferrer" style={{color: '#16a34a', textDecoration: 'underline'}}>Or message us on WhatsApp</a>
             </div>
