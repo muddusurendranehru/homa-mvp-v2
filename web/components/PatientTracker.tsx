@@ -124,6 +124,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
   const [trackerAlert, setTrackerAlert] = useState<string | null>(() =>
     initialPatientMe?.message === NO_TRACKER_MESSAGE ? NO_TRACKER_MESSAGE : null,
   );
+  const [mealsToday, setMealsToday] = useState(0);
 
   useEffect(() => {
     if (!clerkLoaded) return;
@@ -166,8 +167,9 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
           return;
         }
 
-        const data = (await res.json()) as PatientMeResponse;
+        const data = (await res.json()) as PatientMeResponse & { mealsToday?: number };
         applyPatientMe(data, setBaseline, setJourney, setCoins, setHabits, setTrackerAlert);
+        setMealsToday(typeof data.mealsToday === 'number' ? data.mealsToday : 0);
       } catch {
         if (!cancelled) {
           setBaseline({ kind: 'processing' });
@@ -267,7 +269,19 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         showToast('Your sign-in expired. Please tap Sign In again.');
         return;
       }
-      const data = (await res.json()) as { persisted?: boolean; error?: string; total_coins?: number };
+      const data = (await res.json()) as {
+        persisted?: boolean;
+        error?: string;
+        message?: string;
+        total_coins?: number;
+        mealNumber?: number;
+        mealsToday?: number;
+      };
+      if (res.status === 400) {
+        showToast(data.message || data.error || 'Upload failed.');
+        if (typeof data.mealsToday === 'number') setMealsToday(data.mealsToday);
+        return;
+      }
       if (!res.ok || !data.persisted) {
         showToast(data.error ?? 'Upload failed. Try a smaller JPG/PNG.');
         return;
@@ -275,7 +289,9 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
       if (typeof data.total_coins === 'number') {
         setCoins(data.total_coins);
       }
-      showToast('Meal photo saved! HOMA staff will review it.');
+      if (typeof data.mealsToday === 'number') setMealsToday(data.mealsToday);
+      const mealNumber = data.mealNumber ?? data.mealsToday ?? 1;
+      showToast(`Meal ${mealNumber} of 3 saved! HOMA staff will review it.`);
       clearFile();
     } catch {
       showToast('Upload failed. Check your connection.');
@@ -443,6 +459,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
       {!signedOut && (
       <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-6 shadow-md">
         <h2 className="text-lg font-bold text-teal-900">Log Your Meal</h2>
+        <p className="mt-1 text-sm font-medium text-slate-700">Meals today: {mealsToday} of 3</p>
         <p className="mt-1 text-sm text-slate-600">Snap or upload a photo of what you ate today.</p>
 
         <div

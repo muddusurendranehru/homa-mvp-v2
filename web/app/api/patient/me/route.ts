@@ -1,6 +1,7 @@
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
-import { ensurePatientTrackerForClerkUser, fetchLatestPatientAssessmentByClerkUserId } from '@/lib/homa-db';
+import { ensurePatientTrackerForClerkUser, fetchLatestPatientAssessmentByClerkUserId, homaSql } from '@/lib/homa-db';
+import { todayLogDateUtc } from '@/lib/patient-daily-log';
 import { buildPatientMeResponse } from '@/lib/patient-me';
 
 export const dynamic = 'force-dynamic';
@@ -38,7 +39,20 @@ export async function GET() {
     console.log('DB Query Result:', row);
 
     const body = await buildPatientMeResponse(userId, row);
-    return NextResponse.json(body, { headers: NO_STORE });
+    let mealsToday = 0;
+    const sql = homaSql();
+    if (sql) {
+      const logDate = todayLogDateUtc();
+      const counted = await sql`
+        SELECT COUNT(*)::int AS n
+        FROM patient_meal_photos
+        WHERE clerk_user_id = ${userId.trim()}
+          AND log_date = ${logDate}::date
+      `;
+      const countRow = (Array.isArray(counted) ? counted[0] : null) as { n?: number } | null;
+      mealsToday = Number(countRow?.n ?? 0) || 0;
+    }
+    return NextResponse.json({ ...body, mealsToday }, { headers: NO_STORE });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     console.error('DB Query Error:', message);

@@ -1,8 +1,10 @@
 import { auth } from '@clerk/nextjs/server';
 import { NextRequest, NextResponse } from 'next/server';
+import { homaSql } from '@/lib/homa-db';
 import {
   MAX_MEAL_BYTES,
   mealPhotoStorageUrl,
+  todayLogDateUtc,
   todayLogToJson,
   upsertMealPhotoUrl,
 } from '@/lib/patient-daily-log';
@@ -43,6 +45,39 @@ export async function POST(request: NextRequest) {
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
     const mealPhotoUrl = mealPhotoStorageUrl(buffer, file.type || 'image/jpeg');
+    const sql = homaSql();
+    if (!sql) {
+      return NextResponse.json({ error: 'DATABASE_URL not configured', persisted: false }, { status: 500, headers: NO_STORE });
+    }
+
+    const clerkId = userId.trim();
+    const logDate = todayLogDateUtc();
+    const counted = await sql`
+      SELECT COUNT(*)::int AS n
+      FROM patient_meal_photos
+      WHERE clerk_user_id = ${clerkId}
+        AND log_date = ${logDate}::date
+    `;
+    const countRow = (Array.isArray(counted) ? counted[0] : null) as { n?: number } | null;
+    const already = Number(countRow?.n ?? 0) || 0;
+    if (already >= 3) {
+      return NextResponse.json(
+        {
+          persisted: false,
+          error: 'You have already saved 3 meals today. See you tomorrow!',
+          message: 'You have already saved 3 meals today. See you tomorrow!',
+          mealsToday: 3,
+        },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
+    const mealNumber = already + 1;
+    await sql`
+      INSERT INTO patient_meal_photos (clerk_user_id, log_date, meal_no, photo_url)
+      VALUES (${clerkId}, ${logDate}::date, ${mealNumber}, ${mealPhotoUrl})
+    `;
+
     const { row, totalCoins } = await upsertMealPhotoUrl(userId, mealPhotoUrl);
 
     return NextResponse.json(
@@ -55,6 +90,8 @@ export async function POST(request: NextRequest) {
         mimeType: file.type,
         total_coins: totalCoins,
         today_log: todayLogToJson(row),
+        mealNumber,
+        mealsToday: mealNumber,
       },
       { status: 200, headers: NO_STORE },
     );
