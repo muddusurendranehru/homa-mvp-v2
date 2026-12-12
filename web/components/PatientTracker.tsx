@@ -357,6 +357,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">HOMA Coins</p>
               <p className="mt-1 text-3xl font-bold text-[#0D9488]">{coins}</p>
+              <p className="mt-1 text-xs text-slate-600">Includes 50 welcome coins 🎉</p>
               <p className="mt-1 text-xs text-slate-500">{coinsHint}</p>
             </div>
           </div>

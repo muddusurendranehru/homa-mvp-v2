@@ -162,6 +162,7 @@ export type PatientTrackerRecord = {
   email: string | null;
   patient_name: string | null;
   start_date: string | null;
+  welcome_coins: number;
 };
 
 function mapPatientTrackerRecord(raw: Record<string, unknown>): PatientTrackerRecord {
@@ -181,6 +182,7 @@ function mapPatientTrackerRecord(raw: Record<string, unknown>): PatientTrackerRe
     email: raw.email != null ? String(raw.email) : null,
     patient_name: raw.patient_name != null ? String(raw.patient_name) : null,
     start_date: startDate,
+    welcome_coins: Number.isFinite(Number(raw.welcome_coins)) ? Number(raw.welcome_coins) : 50,
   };
 }
 
@@ -196,7 +198,7 @@ export async function fetchPatientTrackerByClerkUserId(
 
   try {
     const rows = await sql`
-      SELECT id, clerk_user_id, mobile_number, email, patient_name, start_date
+      SELECT id, clerk_user_id, mobile_number, email, patient_name, start_date, welcome_coins
       FROM patient_tracker
       WHERE clerk_user_id = ${clerkId}
          OR TRIM(clerk_user_id) = ${clerkId}
@@ -249,7 +251,7 @@ export async function ensurePatientTrackerForClerkUser(input: {
           AND (clerk_user_id IS NULL OR btrim(clerk_user_id) = '')
         LIMIT 1
       )
-      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date
+      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date, welcome_coins
     `;
     const claimedList = Array.isArray(claimed) ? claimed : [];
     if (claimedList.length > 0) {
@@ -273,7 +275,7 @@ export async function ensurePatientTrackerForClerkUser(input: {
         ${clerkId},
         (timezone('Asia/Kolkata', now()))::date
       )
-      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date
+      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date, welcome_coins
     `;
     const insertedList = Array.isArray(inserted) ? inserted : [];
     if (insertedList.length > 0) {

@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server';
 import { NextRequest, NextResponse } from 'next/server';
-import { homaSql } from '@/lib/homa-db';
+import { fetchPatientTrackerByClerkUserId, homaSql } from '@/lib/homa-db';
 import {
   MAX_MEAL_BYTES,
   mealPhotoStorageUrl,
@@ -78,7 +78,9 @@ export async function POST(request: NextRequest) {
       VALUES (${clerkId}, ${logDate}::date, ${mealNumber}, ${mealPhotoUrl})
     `;
 
-    const { row, totalCoins } = await upsertMealPhotoUrl(userId, mealPhotoUrl);
+    const { row, totalCoins: earnedCoins } = await upsertMealPhotoUrl(userId, mealPhotoUrl);
+    const tracker = await fetchPatientTrackerByClerkUserId(userId);
+    const totalCoins = earnedCoins + (tracker?.welcome_coins ?? 50);
 
     return NextResponse.json(
       {

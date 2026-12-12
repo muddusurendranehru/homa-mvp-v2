@@ -1,5 +1,6 @@
 import { auth } from '@clerk/nextjs/server';
 import { NextRequest, NextResponse } from 'next/server';
+import { fetchPatientTrackerByClerkUserId } from '@/lib/homa-db';
 import { HABIT_COIN_REWARD } from '@/lib/patient-me';
 import { upsertPatientHabit, type HabitTypeApi, todayLogToJson } from '@/lib/patient-daily-log';
 
@@ -44,7 +45,9 @@ export async function POST(request: NextRequest) {
   const completed = body.completed === true || body.completed === 'true';
 
   try {
-    const { row, coinsDelta, totalCoins } = await upsertPatientHabit(userId, habitType, completed);
+    const { row, coinsDelta, totalCoins: earnedCoins } = await upsertPatientHabit(userId, habitType, completed);
+    const tracker = await fetchPatientTrackerByClerkUserId(userId);
+    const totalCoins = earnedCoins + (tracker?.welcome_coins ?? 50);
 
     return NextResponse.json(
       {

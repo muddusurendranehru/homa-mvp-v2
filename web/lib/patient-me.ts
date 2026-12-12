@@ -181,10 +181,11 @@ export async function buildPatientMeResponse(
   const journeyFromStart = journeyFromProgramStart(programStart);
 
   try {
-    const [todayRow, totalCoins] = await Promise.all([
+    const [todayRow, earnedCoins] = await Promise.all([
       fetchTodayDailyLog(clerkUserId),
       sumPatientCoins(clerkUserId),
     ]);
+    const totalCoins = earnedCoins + (tracker.welcome_coins ?? 50);
     const journey = { ...journeyFromStart, coinsBalance: totalCoins };
 
     return {
