@@ -263,6 +263,10 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         credentials: 'same-origin',
         body: form,
       });
+      if (res.status === 401) {
+        showToast('Your sign-in expired. Please tap Sign In again.');
+        return;
+      }
       const data = (await res.json()) as { persisted?: boolean; error?: string; total_coins?: number };
       if (!res.ok || !data.persisted) {
         showToast(data.error ?? 'Upload failed. Try a smaller JPG/PNG.');
@@ -281,6 +285,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
   };
 
   const coinsHint = `+${HABIT_COIN_REWARD} per habit today · saved to your account`;
+  const signedOut = clerkLoaded && !isSignedIn;
 
   return (
     <div className="space-y-6 pb-8">
@@ -365,6 +370,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         </div>
       </div>
 
+      {!signedOut && (
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
         <h2 className="text-lg font-bold text-slate-900">Today&apos;s Healthy Habits</h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -410,6 +416,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
           })}
         </ul>
       </section>
+      )}
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
         <h2 className="text-lg font-bold text-slate-900">Today&apos;s Meal Plan</h2>
@@ -433,6 +440,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         </ul>
       </section>
 
+      {!signedOut && (
       <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-6 shadow-md">
         <h2 className="text-lg font-bold text-teal-900">Log Your Meal</h2>
         <p className="mt-1 text-sm text-slate-600">Snap or upload a photo of what you ate today.</p>
@@ -503,6 +511,7 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
           )}
         </button>
       </section>
+      )}
 
       <footer className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-xs text-slate-500 shadow-sm">
         Your meal photos are private and reviewed by HOMA staff only — not shared publicly.

@@ -28,7 +28,7 @@ export default function ClinicalBaselineStrip(props: Props) {
         aria-label="Clinical baseline"
       >
         <p className="text-sm text-slate-700">
-          Sign in to see your clinic baseline labs on this tracker.
+          Please sign in once with Google to start your tracker
         </p>
         <Link
           href="/auth"

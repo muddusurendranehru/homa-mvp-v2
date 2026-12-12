@@ -10,8 +10,8 @@ export default function SSOCallbackPage() {
         <p className="text-teal-200">Completing sign in...</p>
       </div>
       <AuthenticateWithRedirectCallback
-        signInForceRedirectUrl="/dashboard"
-        signUpForceRedirectUrl="/dashboard"
+        signInForceRedirectUrl="/tracker"
+        signUpForceRedirectUrl="/tracker"
       />
     </div>
   );

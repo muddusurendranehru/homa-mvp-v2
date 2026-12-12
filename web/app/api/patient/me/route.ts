@@ -1,6 +1,6 @@
-import { auth } from '@clerk/nextjs/server';
+import { auth, currentUser } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
-import { fetchLatestPatientAssessmentByClerkUserId } from '@/lib/homa-db';
+import { ensurePatientTrackerForClerkUser, fetchLatestPatientAssessmentByClerkUserId } from '@/lib/homa-db';
 import { buildPatientMeResponse } from '@/lib/patient-me';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +22,18 @@ export async function GET() {
   }
 
   try {
+    const clerkUser = await currentUser();
+    const primaryEmail =
+      clerkUser?.primaryEmailAddress?.emailAddress ??
+      clerkUser?.emailAddresses?.[0]?.emailAddress ??
+      null;
+    const patientName = [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(' ').trim() || null;
+    await ensurePatientTrackerForClerkUser({
+      clerkUserId: userId,
+      email: primaryEmail,
+      patientName,
+    });
+
     const row = await fetchLatestPatientAssessmentByClerkUserId(userId);
     console.log('DB Query Result:', row);
 

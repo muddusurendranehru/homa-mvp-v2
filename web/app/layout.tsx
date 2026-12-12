@@ -287,7 +287,7 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <ClerkProvider>
+        <ClerkProvider signInFallbackRedirectUrl="/tracker" signUpFallbackRedirectUrl="/tracker">
         <AuthProvider>
           {/* Service Worker Registration for PWA */}
           <ServiceWorkerRegistration />

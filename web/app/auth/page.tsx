@@ -28,13 +28,13 @@ export default function AuthPage() {
         <SignIn
           routing="hash"
           signUpUrl="/auth"
-          forceRedirectUrl="/dashboard"
+          forceRedirectUrl="/tracker"
         />
       ) : (
         <SignUp
           routing="hash"
           signInUrl="/auth"
-          forceRedirectUrl="/dashboard"
+          forceRedirectUrl="/tracker"
         />
       )}
     </div>

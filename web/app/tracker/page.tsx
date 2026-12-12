@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
-import { auth } from '@clerk/nextjs/server';
+import { auth, currentUser } from '@clerk/nextjs/server';
 import AppShell from '@/components/AppShell';
 import PatientTracker from '@/components/PatientTracker';
 import TrackerOnboarding from '@/components/TrackerOnboarding';
 import {
+  ensurePatientTrackerForClerkUser,
   fetchLatestPatientAssessmentByClerkUserId,
   fetchPatientTrackerByClerkUserId,
 } from '@/lib/homa-db';
@@ -25,6 +26,17 @@ export default async function TrackerPage() {
   if (userId) {
     try {
       // patient_tracker.start_date drives Day X; patient_daily_logs supplies today's habits.
+      const clerkUser = await currentUser();
+      const primaryEmail =
+        clerkUser?.primaryEmailAddress?.emailAddress ??
+        clerkUser?.emailAddresses?.[0]?.emailAddress ??
+        null;
+      const patientName = [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(' ').trim() || null;
+      await ensurePatientTrackerForClerkUser({
+        clerkUserId: userId,
+        email: primaryEmail,
+        patientName,
+      });
       await fetchPatientTrackerByClerkUserId(userId);
       await fetchTodayDailyLog(userId);
       const assessmentRow = await fetchLatestPatientAssessmentByClerkUserId(userId);

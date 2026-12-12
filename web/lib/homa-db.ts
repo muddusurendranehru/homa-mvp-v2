@@ -210,6 +210,82 @@ export async function fetchPatientTrackerByClerkUserId(
   }
 }
 
+function isPgUniqueViolation(err: unknown): boolean {
+  const code = (err as { code?: string } | null)?.code;
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return code === '23505' || msg.includes('duplicate key') || msg.includes('unique');
+}
+
+/**
+ * Signed-in patient with no patient_tracker row: claim a staff row by email, or insert Day 1.
+ * Uses the same Neon helper and patient_tracker table as POST /api/admin/add-patient.
+ * Does not change start_date on a claimed row. Never inserts a second row for the same Clerk id.
+ */
+export async function ensurePatientTrackerForClerkUser(input: {
+  clerkUserId: string;
+  email: string | null;
+  patientName: string | null;
+}): Promise<PatientTrackerRecord | null> {
+  const sql = homaSql();
+  if (!sql) return null;
+
+  const clerkId = input.clerkUserId.trim();
+  if (!clerkId) return null;
+
+  const existing = await fetchPatientTrackerByClerkUserId(clerkId);
+  if (existing) return existing;
+
+  const email = (input.email ?? '').trim();
+  const patientName = (input.patientName ?? '').trim() || email || 'Patient';
+
+  if (email) {
+    const claimed = await sql`
+      UPDATE patient_tracker
+      SET clerk_user_id = ${clerkId}
+      WHERE id = (
+        SELECT id
+        FROM patient_tracker
+        WHERE lower(trim(email)) = lower(${email})
+          AND (clerk_user_id IS NULL OR btrim(clerk_user_id) = '')
+        LIMIT 1
+      )
+      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date
+    `;
+    const claimedList = Array.isArray(claimed) ? claimed : [];
+    if (claimedList.length > 0) {
+      return mapPatientTrackerRecord(claimedList[0] as Record<string, unknown>);
+    }
+  }
+
+  try {
+    const inserted = await sql`
+      INSERT INTO patient_tracker (
+        patient_name,
+        mobile_number,
+        email,
+        clerk_user_id,
+        start_date
+      )
+      VALUES (
+        ${patientName},
+        ${null},
+        ${email || null},
+        ${clerkId},
+        (timezone('Asia/Kolkata', now()))::date
+      )
+      RETURNING id, clerk_user_id, mobile_number, email, patient_name, start_date
+    `;
+    const insertedList = Array.isArray(inserted) ? inserted : [];
+    if (insertedList.length > 0) {
+      return mapPatientTrackerRecord(insertedList[0] as Record<string, unknown>);
+    }
+  } catch (err) {
+    if (!isPgUniqueViolation(err)) throw err;
+  }
+
+  return fetchPatientTrackerByClerkUserId(clerkId);
+}
+
 /** Program Day 1 anchor from staff-entered patient_tracker.start_date. */
 export async function fetchPatientTrackerStartDate(clerkUserId: string): Promise<string | null> {
   const record = await fetchPatientTrackerByClerkUserId(clerkUserId);
