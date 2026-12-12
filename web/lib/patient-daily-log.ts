@@ -203,8 +203,7 @@ async function writeTodayDailyLog(
       walked = ${payload.walked},
       slept = ${payload.slept},
       water = ${payload.water},
-      meal_photo_url = ${payload.meal_photo_url},
-      coins_earned = ${payload.coins_earned}
+      meal_photo_url = ${payload.meal_photo_url}
     WHERE clerk_user_id = ${clerkId}
       AND log_date = ${logDate}
     RETURNING *
@@ -216,7 +215,7 @@ async function writeTodayDailyLog(
 
   const inserted = await sql`
     INSERT INTO patient_daily_logs (
-      clerk_user_id, log_date, walked, slept, water, meal_photo_url, coins_earned
+      clerk_user_id, log_date, walked, slept, water, meal_photo_url
     )
     VALUES (
       ${clerkId},
@@ -224,8 +223,7 @@ async function writeTodayDailyLog(
       ${payload.walked},
       ${payload.slept},
       ${payload.water},
-      ${payload.meal_photo_url},
-      ${payload.coins_earned}
+      ${payload.meal_photo_url}
     )
     RETURNING *
   `;
