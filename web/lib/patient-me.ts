@@ -55,6 +55,8 @@ export type PatientMeResponse = {
   todayLog: TodayLogJson;
   /** Sum of coins_earned across all daily logs for this Clerk user. */
   totalCoins: number;
+  /** patient_tracker.mobile_number. Empty until the patient saves one. */
+  mobile_number: string | null;
 };
 
 export function programDayFromStart(createdAt: string | Date, programDays = PROGRAM_DAYS): number {
@@ -131,6 +133,7 @@ export function patientMeFromRow(row: PatientBaselineRow | null): PatientMeRespo
       journey: emptyJourney(),
       todayLog: emptyTodayLog(),
       totalCoins: 0,
+      mobile_number: null,
     };
   }
   const baseline = baselineFromRow(row);
@@ -142,6 +145,7 @@ export function patientMeFromRow(row: PatientBaselineRow | null): PatientMeRespo
     journey: journeyFromProgramStart(todayLogDateUtc()),
     todayLog: emptyTodayLog(),
     totalCoins: 0,
+    mobile_number: null,
   };
 }
 
@@ -160,6 +164,7 @@ export async function buildPatientMeResponse(
       journey: emptyJourney(),
       todayLog: emptyTodayLog(),
       totalCoins: 0,
+      mobile_number: null,
     };
   }
 
@@ -174,6 +179,7 @@ export async function buildPatientMeResponse(
       journey: emptyJourney(),
       todayLog: emptyTodayLog(),
       totalCoins: 0,
+      mobile_number: null,
     };
   }
 
@@ -196,6 +202,7 @@ export async function buildPatientMeResponse(
       journey,
       todayLog: todayLogToJson(todayRow),
       totalCoins,
+      mobile_number: tracker.mobile_number,
     };
   } catch {
     return {
@@ -206,6 +213,7 @@ export async function buildPatientMeResponse(
       journey: journeyFromStart,
       todayLog: emptyTodayLog(),
       totalCoins: 0,
+      mobile_number: tracker.mobile_number,
     };
   }
 }

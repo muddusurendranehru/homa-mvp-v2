@@ -125,6 +125,14 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
     initialPatientMe?.message === NO_TRACKER_MESSAGE ? NO_TRACKER_MESSAGE : null,
   );
   const [mealsToday, setMealsToday] = useState(0);
+  const [trackerLoaded, setTrackerLoaded] = useState(
+    () => !!initialPatientMe && initialPatientMe.success && initialPatientMe.message !== NO_TRACKER_MESSAGE,
+  );
+  const [mobileOnFile, setMobileOnFile] = useState(() => !!initialPatientMe?.mobile_number?.trim());
+  const [mobileInput, setMobileInput] = useState('');
+  const [mobileSaving, setMobileSaving] = useState(false);
+  const [mobileError, setMobileError] = useState<string | null>(null);
+  const [mobileSavedNote, setMobileSavedNote] = useState(false);
 
   useEffect(() => {
     if (!clerkLoaded) return;
@@ -170,6 +178,8 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         const data = (await res.json()) as PatientMeResponse & { mealsToday?: number };
         applyPatientMe(data, setBaseline, setJourney, setCoins, setHabits, setTrackerAlert);
         setMealsToday(typeof data.mealsToday === 'number' ? data.mealsToday : 0);
+        setTrackerLoaded(data.success === true && data.message !== NO_TRACKER_MESSAGE);
+        setMobileOnFile(!!data.mobile_number?.trim());
       } catch {
         if (!cancelled) {
           setBaseline({ kind: 'processing' });
@@ -302,9 +312,64 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
 
   const coinsHint = `+${HABIT_COIN_REWARD} per habit today · saved to your account`;
   const signedOut = clerkLoaded && !isSignedIn;
+  const showMobileCard = clerkLoaded && !!isSignedIn && trackerLoaded && !mobileOnFile && !mobileSavedNote;
+
+  const saveMobile = async () => {
+    if (mobileSaving) return;
+    setMobileSaving(true);
+    setMobileError(null);
+    try {
+      const res = await fetch('/api/patient/mobile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ mobile: mobileInput }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string; alreadySaved?: boolean; mobile?: string };
+      if (!res.ok || !data.ok) {
+        setMobileError(data.error || 'Could not save mobile number.');
+        return;
+      }
+      setMobileSavedNote(true);
+      setMobileOnFile(true);
+    } catch {
+      setMobileError('Could not save mobile number.');
+    } finally {
+      setMobileSaving(false);
+    }
+  };
 
   return (
     <div className="space-y-6 pb-8">
+      {showMobileCard && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="text-base font-bold text-slate-900">Add your mobile number</h2>
+          <p className="mt-1 text-sm text-slate-600">So HOMA staff can reach you about your health.</p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input
+              type="tel"
+              inputMode="numeric"
+              maxLength={13}
+              placeholder="10-digit mobile number"
+              value={mobileInput}
+              onChange={(e) => setMobileInput(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+            <button
+              type="button"
+              disabled={mobileSaving}
+              onClick={() => void saveMobile()}
+              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            >
+              {mobileSaving ? 'Saving...' : 'Save'}
+            </button>
+          </div>
+          {mobileError && <p className="mt-2 text-sm text-red-600">{mobileError}</p>}
+        </section>
+      )}
+      {mobileSavedNote && (
+        <p className="text-sm font-medium text-green-700">Mobile number saved ✅</p>
+      )}
       {statusToast && (
         <div
           role="status"
