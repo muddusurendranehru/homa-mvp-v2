@@ -2,6 +2,34 @@
 
 import { useMemo, useState } from 'react';
 
+function ImpressionLine({ text }: { text: string }) {
+  const keys: string[] = [];
+  if (/\bMIXED\b/.test(text)) keys.push('MIXED');
+  if (/\bHAGMA\b/.test(text)) keys.push('HAGMA');
+  if (/\bNAGMA\b/.test(text)) keys.push('NAGMA');
+  if (/with metabolic alkalosis/i.test(text)) keys.push('WITH METABOLIC ALKALOSIS');
+  if (keys.length === 0) {
+    return <p className="break-words">{text}</p>;
+  }
+  const rest = text
+    .replace(/\bMIXED\b:?/g, '')
+    .replace(/\bHAGMA\b:?/g, '')
+    .replace(/\bNAGMA\b/g, '')
+    .replace(/with metabolic alkalosis/gi, '')
+    .replace(/\s*\+\s*/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\(\s+/g, '(')
+    .trim();
+  return (
+    <p className="break-words">
+      <span className="mr-2 inline-block rounded bg-green-800 px-2 py-1 font-bold uppercase text-yellow-300">
+        {keys.join(' ')}
+      </span>
+      {rest}
+    </p>
+  );
+}
+
 function parseOptional(raw: string): number | null {
   const trimmed = raw.trim();
   if (trimmed === '') return null;
@@ -78,7 +106,6 @@ export default function AcidBaseCalculator() {
     'mt-1 w-full min-h-12 rounded-lg border border-slate-300 px-3 text-lg text-slate-900';
 
   const measuredHco3 = parseOptional(measuredHco3Raw);
-  const measuredEntered = measuredHco3Raw.trim() !== '';
   const measuredOk =
     measuredHco3 !== null && !Number.isNaN(measuredHco3) && measuredHco3 >= 2 && measuredHco3 <= 60;
   const usingEntered = result.ready && measuredOk && useMeasuredHco3;
@@ -120,22 +147,31 @@ export default function AcidBaseCalculator() {
       correctedAg = anionGap + 2.5 * (4 - albumin);
       agForImpression = correctedAg;
     }
-    if (agForImpression > 12 && result.ph < 7.35 && chosenHco3 < 22) {
-      agImpression = 'High anion gap metabolic acidosis.';
-    } else if (agForImpression <= 12 && result.ph < 7.35 && chosenHco3 < 22) {
-      agImpression = 'Normal anion gap (hyperchloraemic) metabolic acidosis.';
+    const acidosisPresent = result.ph < 7.35 && chosenHco3 < 22;
+    if (agForImpression > 20) {
+      agImpression = acidosisPresent
+        ? 'HAGMA: high anion gap metabolic acidosis (AG > 20). Double-check inputs and units. Consider ketones, lactate, creatinine/uraemia, toxins.'
+        : 'High anion gap (AG > 20). Double-check inputs and units. Check clinical context.';
+    } else if (agForImpression > 16) {
+      agImpression = acidosisPresent
+        ? 'HAGMA: high anion gap metabolic acidosis. Consider ketones, lactate, creatinine, toxins.'
+        : 'High anion gap. Check clinical context.';
     } else if (agForImpression > 12) {
-      agImpression = 'High anion gap. Check clinical context.';
+      agImpression = 'Mildly raised anion gap (12-16). Interpret with clinical context; check albumin. Repeat if borderline.';
+    } else if (agForImpression >= 8) {
+      agImpression = acidosisPresent
+        ? 'Normal anion gap (NAGMA pattern). Think bicarbonate loss (diarrhoea, saline, RTA); check potassium.'
+        : 'Anion gap normal (8-12).';
     } else {
-      agImpression = 'Anion gap normal.';
+      agImpression = 'Low anion gap. Consider hypoalbuminaemia, lab error, paraproteinaemia.';
     }
   }
   const severe = agForImpression !== null && chosenHco3 !== null && (agForImpression > 20 || chosenHco3 < 10);
 
   return (
-    <div className="space-y-4">
-    <section className="rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 className="text-xl font-bold text-slate-900">Step 1: Basic ABG Analysis</h2>
+    <div className="space-y-4 rounded-xl bg-slate-100 p-3 sm:p-4">
+    <section className="rounded-2xl border border-slate-300 bg-blue-50 p-4">
+      <h2 className="!mt-0 !mb-0 text-xl font-bold text-slate-900">Step 1: Basic ABG Analysis</h2>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium text-slate-700">
@@ -170,7 +206,7 @@ export default function AcidBaseCalculator() {
         </label>
       </div>
 
-      <div className="mt-6 space-y-2 text-sm text-slate-800">
+      <div className="mt-4 space-y-2 break-words text-sm text-slate-800">
         {result.ready ? (
           <>
             <p>
@@ -190,9 +226,9 @@ export default function AcidBaseCalculator() {
       </div>
     </section>
 
-    <section className="rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 className="text-base font-semibold text-slate-900">Step 2: Winter&apos;s Formula (expected PaCO2)</h2>
-      <div className="mt-3 space-y-2 text-sm text-slate-800">
+    <section className="rounded-2xl border border-slate-300 bg-teal-50 p-4">
+      <h2 className="!mt-0 !mb-0 text-base font-semibold text-slate-900">Step 2: Winter&apos;s Formula (expected PaCO2)</h2>
+      <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
         {!result.ready ? (
           <p>Complete Step 1 first.</p>
         ) : !winterApplies ? (
@@ -210,8 +246,8 @@ export default function AcidBaseCalculator() {
       </div>
     </section>
 
-    <section className="rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 className="text-base font-semibold text-slate-900">Step 3: Anion Gap</h2>
+    <section className="rounded-2xl border border-slate-300 bg-amber-50 p-4">
+      <h2 className="!mt-0 !mb-0 text-base font-semibold text-slate-900">Step 3: Anion Gap</h2>
       {severe ? (
         <div className="mt-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
           Severe: AG &gt; 20 or HCO3 &lt; 10. Urgent clinical review.
@@ -249,30 +285,33 @@ export default function AcidBaseCalculator() {
             aria-label="Albumin (g/dL)"
           />
         </label>
-        <label className="block text-sm font-medium text-slate-700">
-          Measured HCO3 from report (optional)
-          <input
-            className={inputClass}
-            inputMode="decimal"
-            value={measuredHco3Raw}
-            onChange={(e) => setMeasuredHco3Raw(e.target.value)}
-            aria-label="Measured HCO3 from report (optional)"
-          />
-        </label>
+        <div>
+          <label className="block text-sm font-medium text-slate-700">
+            Measured HCO3 from report (optional)
+            <input
+              className={inputClass}
+              inputMode="decimal"
+              value={measuredHco3Raw}
+              onChange={(e) => setMeasuredHco3Raw(e.target.value)}
+              aria-label="Measured HCO3 from report (optional)"
+            />
+          </label>
+          <label className="mt-2 flex items-start gap-2 text-sm text-slate-800">
+            <input
+              type="checkbox"
+              checked={useMeasuredHco3}
+              onChange={(e) => setUseMeasuredHco3(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300"
+            />
+            <span>Use HCO3 from my ABG report (instead of calculated)</span>
+          </label>
+          <p className="mt-1 text-xs text-slate-500">
+            Leave unchecked to use HCO3 calculated from pH and PaCO2. Tick only if your lab report shows HCO3.
+          </p>
+        </div>
       </div>
 
-      {measuredEntered ? (
-        <label className="mt-3 flex items-center gap-2 text-sm text-slate-800">
-          <input
-            type="checkbox"
-            checked={useMeasuredHco3}
-            onChange={(e) => setUseMeasuredHco3(e.target.checked)}
-          />
-          Use measured HCO3 instead
-        </label>
-      ) : null}
-
-      <div className="mt-4 space-y-2 text-sm text-slate-800">
+      <div className="mt-4 space-y-2 break-words text-sm text-slate-800">
         {!result.ready ? (
           <p>Complete Step 1 first.</p>
         ) : (
@@ -286,12 +325,14 @@ export default function AcidBaseCalculator() {
               Using HCO3 = {chosenHco3!.toFixed(1)} mmol/L ({usingEntered ? 'entered' : 'calculated'})
             </p>
             {!naOk || !clOk ? (
-              <p>Enter Na and Cl to calculate anion gap.</p>
+              <p>Enter Na and Cl to calculate.</p>
             ) : (
               <>
                 <p>AG = {anionGap!.toFixed(1)} mmol/L. Normal 8–12 mmol/L.</p>
-                {correctedAg !== null ? <p>Corrected AG = {correctedAg.toFixed(1)} mmol/L.</p> : null}
-                <p>{agImpression}</p>
+                {correctedAg !== null && albuminOk && albumin !== null && albumin < 4 ? (
+                  <p>Albumin-corrected AG = {correctedAg.toFixed(1)} mmol/L.</p>
+                ) : null}
+                <ImpressionLine text={agImpression} />
               </>
             )}
           </>
@@ -299,27 +340,29 @@ export default function AcidBaseCalculator() {
       </div>
     </section>
 
-    <section className="rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 className="text-base font-semibold text-slate-900">Step 4: Delta Ratio</h2>
-      <div className="mt-3 space-y-2 text-sm text-slate-800">
+    <section className="rounded-2xl border border-slate-300 bg-purple-50 p-4">
+      <h2 className="!mt-0 !mb-0 text-base font-semibold text-slate-900">Step 4: Delta Ratio</h2>
+      <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
         {agForImpression === null || chosenHco3 === null ? (
           <p>Complete Step 3 first.</p>
         ) : !(agForImpression > 12 && chosenHco3 < 24) ? (
-          <p>Not applicable. Delta ratio is used only when AG &gt; 12 and HCO3 &lt; 24.</p>
+          <p>Delta ratio not applicable.</p>
         ) : (
           <>
             <p>Delta AG = {(agForImpression - 12).toFixed(2)}</p>
             <p>Delta HCO3 = {(24 - chosenHco3).toFixed(2)}</p>
             <p>Delta ratio = {((agForImpression - 12) / (24 - chosenHco3)).toFixed(2)}</p>
-            <p>
-              {(agForImpression - 12) / (24 - chosenHco3) < 0.4
-                ? 'Normal anion gap (hyperchloraemic) metabolic acidosis.'
-                : (agForImpression - 12) / (24 - chosenHco3) < 0.8
-                  ? 'Combined high anion gap and normal anion gap metabolic acidosis.'
-                  : (agForImpression - 12) / (24 - chosenHco3) <= 2
-                    ? 'Pure high anion gap metabolic acidosis.'
-                    : 'High anion gap metabolic acidosis with metabolic alkalosis (or pre-existing high HCO3).'}
-            </p>
+            <ImpressionLine
+              text={
+                (agForImpression - 12) / (24 - chosenHco3) < 0.4
+                  ? 'Pure NAGMA (normal anion gap metabolic acidosis). No significant high-gap component.'
+                  : (agForImpression - 12) / (24 - chosenHco3) < 0.8
+                    ? 'MIXED: HAGMA + NAGMA (combined high-gap and normal-gap acidosis).'
+                    : (agForImpression - 12) / (24 - chosenHco3) <= 2
+                      ? 'Pure HAGMA (high anion gap metabolic acidosis).'
+                      : 'HAGMA with metabolic alkalosis.'
+              }
+            />
             <p className="text-xs text-slate-500">Delta ratio = (AG - 12) / (24 - HCO3).</p>
           </>
         )}

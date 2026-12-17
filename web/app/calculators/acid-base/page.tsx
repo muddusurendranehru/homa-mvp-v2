@@ -7,7 +7,7 @@ import CalculatorCTA from '@/components/CalculatorCTA';
 export const metadata: Metadata = {
   title: "Acid-Base Calculator: ABG, Winter's, Anion Gap, Delta Ratio | HOMA Healthcare Center",
   description:
-    'Free ABG calculator: bicarbonate from pH and PaCO2, with primary disorder. For doctors, interns and PGs.',
+    "4-step acid-base calculator for clinicians: bicarbonate from pH and PaCO2, Winter's formula, anion gap with albumin correction, and delta ratio (HAGMA / NAGMA / mixed). No patient data stored.",
 };
 
 export default function AcidBasePage() {
