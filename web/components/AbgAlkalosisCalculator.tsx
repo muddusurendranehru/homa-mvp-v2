@@ -133,6 +133,13 @@ export default function AbgAlkalosisCalculator() {
           </p>
         </header>
 
+        <div className="rounded-lg border border-sky-400 bg-sky-50 px-4 py-3 text-sm text-sky-950">
+          Check oxygenation first: confirm PaO2 is normal (80–100 mmHg on room air) before interpreting acidosis or alkalosis.{' '}
+          <Link href="/calculators/ards" className="font-semibold underline">
+            Open ARDS &amp; Oxygenation Calculator →
+          </Link>
+        </div>
+
         <section className={`${tileClass} bg-blue-50`}>
           <h2 className="mb-3 text-base font-bold text-slate-900">ABG Inputs</h2>
           <div className="grid gap-3 sm:grid-cols-2">

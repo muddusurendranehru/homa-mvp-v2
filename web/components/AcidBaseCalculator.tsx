@@ -186,6 +186,12 @@ export default function AcidBaseCalculator() {
         </Link>
       </p>
     </div>
+    <div className="rounded-lg border border-sky-400 bg-sky-50 px-4 py-3 text-sm text-sky-950">
+      Check oxygenation first: confirm PaO2 is normal (80–100 mmHg on room air) before interpreting acidosis or alkalosis.{' '}
+      <Link href="/calculators/ards" className="font-semibold underline">
+        Open ARDS &amp; Oxygenation Calculator →
+      </Link>
+    </div>
     <section className="rounded-2xl border border-slate-300 bg-blue-50 p-4">
       <h2 className="!mt-0 !mb-0 text-xl font-bold text-slate-900">Step 1: Basic ABG Analysis</h2>
 
