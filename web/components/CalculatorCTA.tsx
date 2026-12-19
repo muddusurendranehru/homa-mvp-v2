@@ -11,7 +11,7 @@ export default function CalculatorCTA() {
       </Link>
       <div className="flex flex-col gap-1 text-sm">
         <a
-          href="https://wa.me/919963721999?text=I%20used%20the%20HOMA%20ABG%20Calculator."
+          href="https://wa.me/919963721999?text=I%20am%20interested"
           target="_blank"
           rel="noopener noreferrer"
           className="text-teal-700 underline"
@@ -19,7 +19,10 @@ export default function CalculatorCTA() {
           WhatsApp: I&apos;m interested
         </a>
         <Link href="/tools" className="text-teal-700 underline">
-          All calculators
+          Look at other metabolic calculators
+        </Link>
+        <Link href="/" className="text-teal-700 underline">
+          Back to Home
         </Link>
       </div>
     </section>

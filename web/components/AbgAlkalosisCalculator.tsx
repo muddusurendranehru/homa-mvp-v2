@@ -117,6 +117,11 @@ export default function AbgAlkalosisCalculator() {
               Patient has acidosis (pH &lt; 7.35)? Go to Acid-Base Calculator -&gt;
             </Link>
           </p>
+          <p className="mt-2">
+            <Link href="/calculators/ards" className="font-medium text-teal-800 underline">
+              ARDS &amp; Oxygenation Calculator
+            </Link>
+          </p>
         </div>
 
         <header>
@@ -299,6 +304,12 @@ export default function AbgAlkalosisCalculator() {
           ) : null}
           </>
         ) : null}
+
+        <p className="text-sm">
+          <Link href="/calculators/ards" className="font-medium text-teal-800 underline">
+            ARDS &amp; Oxygenation Calculator
+          </Link>
+        </p>
 
         <div className="flex flex-wrap gap-3">
           <button

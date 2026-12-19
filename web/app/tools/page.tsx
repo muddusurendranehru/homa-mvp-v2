@@ -162,6 +162,21 @@ export default function ToolsPage() {
             </Link>
           </section>
 
+          <section className="mb-12 p-6 border rounded-lg bg-gray-50">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">
+              ARDS &amp; Oxygenation Calculator (P/F, FiO2, PEEP, Berlin criteria)
+            </h2>
+            <p className="text-gray-700 mb-4">
+              PaO2, device FiO2, P/F severity, PEEP &gt;= 5, and Berlin ARDS criteria on one page.
+            </p>
+            <Link
+              href="/calculators/ards"
+              className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Open ARDS &amp; Oxygenation Calculator
+            </Link>
+          </section>
+
           {/* Final CTA */}
           <div className="bg-green-50 p-6 rounded-lg text-center">
             <h2 className="text-xl font-bold text-gray-800 mb-3">

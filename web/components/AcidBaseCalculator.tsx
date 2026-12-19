@@ -180,6 +180,11 @@ export default function AcidBaseCalculator() {
           Patient has alkalosis (pH &gt; 7.45)? Go to Alkalosis Calculator -&gt;
         </Link>
       </p>
+      <p className="mt-2 text-sm">
+        <Link href="/calculators/ards" className="underline" style={{ color: '#ffffff' }}>
+          ARDS &amp; Oxygenation Calculator
+        </Link>
+      </p>
     </div>
     <section className="rounded-2xl border border-slate-300 bg-blue-50 p-4">
       <h2 className="!mt-0 !mb-0 text-xl font-bold text-slate-900">Step 1: Basic ABG Analysis</h2>
@@ -380,6 +385,11 @@ export default function AcidBaseCalculator() {
       </div>
     </section>
 
+    <p className="text-sm">
+      <Link href="/calculators/ards" className="font-medium text-teal-800 underline">
+        ARDS &amp; Oxygenation Calculator
+      </Link>
+    </p>
     <div className="flex flex-wrap gap-3">
       <button
         type="button"
