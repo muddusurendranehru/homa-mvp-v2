@@ -4,7 +4,7 @@ export default function CalculatorCTA() {
   return (
     <section className="space-y-3">
       <Link
-        href="/communities"
+        href="/fellowship"
         className="inline-flex min-h-12 items-center justify-center rounded-xl bg-orange-500 px-5 py-3 text-base font-bold text-white"
       >
         Join our Fellowship Program

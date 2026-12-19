@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 
 function ImpressionLine({ text }: { text: string }) {
   const keys: string[] = [];
@@ -170,6 +171,16 @@ export default function AcidBaseCalculator() {
 
   return (
     <div className="space-y-4 rounded-xl bg-slate-100 p-3 sm:p-4">
+    <div className="rounded-lg bg-red-700 p-4">
+      <p className="font-bold uppercase" style={{ color: '#fde047' }}>
+        PH &gt; 7.45 = ALKALOSIS. DO NOT USE THE 4-STEP METABOLIC ACIDOSIS CALCULATOR.
+      </p>
+      <p className="mt-2">
+        <Link href="/calculators/alkalosis" className="underline" style={{ color: '#ffffff' }}>
+          Patient has alkalosis (pH &gt; 7.45)? Go to Alkalosis Calculator -&gt;
+        </Link>
+      </p>
+    </div>
     <section className="rounded-2xl border border-slate-300 bg-blue-50 p-4">
       <h2 className="!mt-0 !mb-0 text-xl font-bold text-slate-900">Step 1: Basic ABG Analysis</h2>
 

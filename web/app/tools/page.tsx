@@ -149,6 +149,19 @@ export default function ToolsPage() {
             </Link>
           </section>
 
+          <section className="mb-12 p-6 border rounded-lg bg-gray-50">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">ABG Alkalosis Calculator (pH &gt; 7.45)</h2>
+            <p className="text-gray-700 mb-4">
+              Metabolic and respiratory alkalosis pathway, expected PaCO2, and hypoxaemia/potassium checks.
+            </p>
+            <Link
+              href="/calculators/alkalosis"
+              className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Open ABG Alkalosis Calculator
+            </Link>
+          </section>
+
           {/* Final CTA */}
           <div className="bg-green-50 p-6 rounded-lg text-center">
             <h2 className="text-xl font-bold text-gray-800 mb-3">
