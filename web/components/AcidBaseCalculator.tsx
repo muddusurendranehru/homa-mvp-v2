@@ -48,6 +48,21 @@ export default function AcidBaseCalculator() {
   const [albuminRaw, setAlbuminRaw] = useState('');
   const [measuredHco3Raw, setMeasuredHco3Raw] = useState('');
   const [useMeasuredHco3, setUseMeasuredHco3] = useState(false);
+  const [bhbRaw, setBhbRaw] = useState('');
+  const [glucoseRaw, setGlucoseRaw] = useState('');
+  const [lactateRaw, setLactateRaw] = useState('');
+  const [lactateType, setLactateType] = useState('');
+  const [b2Drugs, setB2Drugs] = useState<string[]>([]);
+  const [creatinineRaw, setCreatinineRaw] = useState('');
+  const [ureaRaw, setUreaRaw] = useState('');
+  const [bunRaw, setBunRaw] = useState('');
+  const [urineOutputRaw, setUrineOutputRaw] = useState('');
+  const [creatinineRaised, setCreatinineRaised] = useState(false);
+  const [sofa, setSofa] = useState(['', '', '', '', '', '']);
+  const [suspectedInfection, setSuspectedInfection] = useState(false);
+  const [qsofa, setQsofa] = useState([false, false, false]);
+  const [toxins, setToxins] = useState<string[]>([]);
+  const [osmolarGapRaw, setOsmolarGapRaw] = useState('');
 
   const result = useMemo(() => {
     const ph = parseOptional(phRaw);
@@ -101,6 +116,25 @@ export default function AcidBaseCalculator() {
     setAlbuminRaw('');
     setMeasuredHco3Raw('');
     setUseMeasuredHco3(false);
+    setBhbRaw('');
+    setGlucoseRaw('');
+    setLactateRaw('');
+    setLactateType('');
+    setB2Drugs([]);
+    setCreatinineRaw('');
+    setUreaRaw('');
+    setBunRaw('');
+    setUrineOutputRaw('');
+    setCreatinineRaised(false);
+    setSofa(['', '', '', '', '', '']);
+    setSuspectedInfection(false);
+    setQsofa([false, false, false]);
+    setToxins([]);
+    setOsmolarGapRaw('');
+  }
+
+  function toggleItem(list: string[], item: string, setList: (next: string[]) => void) {
+    setList(list.includes(item) ? list.filter((value) => value !== item) : [...list, item]);
   }
 
   const inputClass =
@@ -168,6 +202,52 @@ export default function AcidBaseCalculator() {
     }
   }
   const severe = agForImpression !== null && chosenHco3 !== null && (agForImpression > 20 || chosenHco3 < 10);
+  const showStep5 = anionGap !== null && anionGap > 12;
+
+  const bhb = parseOptional(bhbRaw);
+  const bhbOk = bhb !== null && !Number.isNaN(bhb) && bhb >= 0;
+  const glucose = parseOptional(glucoseRaw);
+  const glucoseOk = glucose !== null && !Number.isNaN(glucose) && glucose > 0;
+  let bhbText = '';
+  if (bhbOk) {
+    if (bhb < 0.6) bhbText = 'Normal BHB (<0.6) — ketoacidosis unlikely.';
+    else if (bhb < 3) bhbText = 'Mild ketosis (0.6–3.0) — interpret with context.';
+    else bhbText = 'Ketoacidosis pattern (BHB >=3.0 with acidosis).';
+  }
+  const ketoBadge =
+    bhbOk && bhb >= 3 && glucoseOk ? (glucose > 250 ? 'DKA (Diabetic Ketoacidosis)' : 'EKA (Euglycaemic Ketoacidosis — SGLT2 inhibitor, fasting, pregnancy)') : '';
+
+  const lactate = parseOptional(lactateRaw);
+  const lactateOk = lactate !== null && !Number.isNaN(lactate) && lactate >= 0;
+  let lactateText = '';
+  if (lactateOk) {
+    if (lactate < 2) lactateText = 'Normal lactate (<2 mmol/L).';
+    else if (lactate < 4) lactateText = 'Mild/moderate lactic acidosis (2–4 mmol/L).';
+    else lactateText = 'Severe lactic acidosis (>=4 mmol/L).';
+  }
+  const lactateBadge =
+    lactateOk && lactate >= 2 && lactateType
+      ? `Lactic Acidosis (Type ${lactateType})${lactateType === 'B2' && b2Drugs.length > 0 ? ` (${b2Drugs.join(', ')})` : ''}`
+      : '';
+
+  const creatinine = parseOptional(creatinineRaw);
+  const creatinineOk = creatinine !== null && !Number.isNaN(creatinine) && creatinine >= 0;
+  const urineOutput = parseOptional(urineOutputRaw);
+  const urineOk = urineOutput !== null && !Number.isNaN(urineOutput) && urineOutput >= 0;
+  const uraemiaFlag = (creatinineOk && creatinine > 1.5) || creatinineRaised;
+  const oliguriaFlag = urineOk && urineOutput < 0.5;
+  const uraemiaBadge = uraemiaFlag || oliguriaFlag ? 'Uraemic HAGMA (CKD/AKI).' : '';
+
+  const sofaReady = sofa.every((item) => item !== '');
+  const sofaTotal = sofaReady ? sofa.reduce((sum, item) => sum + Number(item), 0) : null;
+  const qsofaScore = qsofa.filter(Boolean).length;
+  const sepsisFlag = sofaTotal !== null && sofaTotal >= 2 && suspectedInfection;
+  const qsofaFlag = qsofaScore >= 2;
+
+  const osmolarGap = parseOptional(osmolarGapRaw);
+  const osmolarOk = osmolarGap !== null && !Number.isNaN(osmolarGap);
+  const toxinBadge = toxins.length > 0 ? 'Exogenous toxin HAGMA — check specific level/osmolar gap.' : '';
+  const toxicAlcohol = toxins.includes('Methanol') || toxins.includes('Ethylene glycol');
 
   return (
     <div className="space-y-4 rounded-xl bg-slate-100 p-3 sm:p-4">
@@ -391,11 +471,190 @@ export default function AcidBaseCalculator() {
       </div>
     </section>
 
+    {showStep5 ? (
+      <section className="rounded-2xl border border-slate-300 bg-white p-4">
+        <h2 className="!mt-0 !mb-0 text-base font-semibold text-slate-900">Step 5 — HAGMA Cause Work-Up (AG &gt; 12)</h2>
+        <div className="mt-3 space-y-3">
+          <div className="rounded-xl border border-slate-300 bg-blue-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">A — Ketones &amp; glucose (DKA vs EKA)</h3>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-sm font-medium text-slate-700">
+                Blood BHB (mmol/L)
+                <input className={inputClass} inputMode="decimal" value={bhbRaw} onChange={(e) => setBhbRaw(e.target.value)} aria-label="Blood BHB (mmol/L)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                Blood glucose (mg/dL)
+                <input className={inputClass} inputMode="decimal" value={glucoseRaw} onChange={(e) => setGlucoseRaw(e.target.value)} aria-label="Blood glucose (mg/dL)" />
+              </label>
+            </div>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {bhbText ? <p>{bhbText}</p> : null}
+              {ketoBadge ? (
+                <p>
+                  <span className="inline-block rounded bg-green-800 px-2 py-1 font-bold text-yellow-300">{ketoBadge}</span>
+                </p>
+              ) : null}
+              <p className="text-xs text-slate-500">Blood BHB preferred; urine ketone strips can miss EKA. Do not diagnose DKA/EKA from glucose alone.</p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-teal-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">B — Lactate</h3>
+            <label className="mt-3 block text-sm font-medium text-slate-700">
+              Blood lactate (mmol/L)
+              <input className={inputClass} inputMode="decimal" value={lactateRaw} onChange={(e) => setLactateRaw(e.target.value)} aria-label="Blood lactate (mmol/L)" />
+            </label>
+            {lactateOk && lactate >= 2 ? (
+              <label className="mt-3 block text-sm font-medium text-slate-700">
+                Type
+                <select className={inputClass} value={lactateType} onChange={(e) => { setLactateType(e.target.value); if (e.target.value !== 'B2') setB2Drugs([]); }} aria-label="Lactate type">
+                  <option value="">Select type</option>
+                  <option value="A">Type A — hypoxia/shock/sepsis/cardiac arrest/severe anaemia</option>
+                  <option value="B1">Type B1 — liver/renal failure, malignancy, thiamine deficiency, seizures</option>
+                  <option value="B2">Type B2 — drugs/toxins: metformin, alcohol, propofol, linezolid, isoniazid, salicylate</option>
+                  <option value="B3">Type B3 — genetic/mitochondrial (not typical in diabetes)</option>
+                </select>
+              </label>
+            ) : null}
+            {lactateType === 'B2' && lactateOk && lactate >= 2 ? (
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {['Metformin', 'Alcohol', 'Propofol', 'Linezolid', 'Isoniazid', 'Salicylate'].map((drug) => (
+                  <label key={drug} className="flex items-center gap-2 text-sm text-slate-800">
+                    <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={b2Drugs.includes(drug)} onChange={() => toggleItem(b2Drugs, drug, setB2Drugs)} />
+                    {drug}
+                  </label>
+                ))}
+              </div>
+            ) : null}
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {lactateText ? <p>{lactateText}</p> : null}
+              {lactateBadge ? (
+                <p>
+                  <span className="inline-block rounded bg-green-800 px-2 py-1 font-bold text-yellow-300">{lactateBadge}</span>
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-amber-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">C — CKD / AKI (uraemia)</h3>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-sm font-medium text-slate-700">
+                Creatinine (mg/dL)
+                <input className={inputClass} inputMode="decimal" value={creatinineRaw} onChange={(e) => setCreatinineRaw(e.target.value)} aria-label="Creatinine (mg/dL)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                Blood urea (mg/dL)
+                <input className={inputClass} inputMode="decimal" value={ureaRaw} onChange={(e) => setUreaRaw(e.target.value)} aria-label="Blood urea (mg/dL)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                BUN (mg/dL)
+                <input className={inputClass} inputMode="decimal" value={bunRaw} onChange={(e) => setBunRaw(e.target.value)} aria-label="BUN (mg/dL)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                Urine output (mL/kg/h)
+                <input className={inputClass} inputMode="decimal" value={urineOutputRaw} onChange={(e) => setUrineOutputRaw(e.target.value)} aria-label="Urine output (mL/kg/h)" />
+              </label>
+            </div>
+            <label className="mt-3 flex items-center gap-2 text-sm text-slate-800">
+              <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={creatinineRaised} onChange={(e) => setCreatinineRaised(e.target.checked)} />
+              Creatinine raised
+            </label>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {uraemiaFlag ? <p>Uraemia/CKD-AKI may contribute to HAGMA.</p> : null}
+              {oliguriaFlag ? <p>Oliguria — AKI criterion.</p> : null}
+              {uraemiaBadge ? (
+                <p>
+                  <span className="inline-block rounded bg-green-800 px-2 py-1 font-bold text-yellow-300">{uraemiaBadge}</span>
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-purple-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">D — SOFA &amp; sepsis check</h3>
+            <p className="mt-2 text-xs text-slate-500">Simplified educational SOFA estimate — use full clinical score in ICU.</p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {['Respiration', 'Platelets', 'Bilirubin', 'MAP/vasopressors', 'GCS', 'Creatinine/urine output'].map((label, index) => (
+                <label key={label} className="block text-sm font-medium text-slate-700">
+                  {label} (0–4)
+                  <select
+                    className={inputClass}
+                    value={sofa[index]}
+                    onChange={(e) => setSofa(sofa.map((item, itemIndex) => (itemIndex === index ? e.target.value : item)))}
+                    aria-label={`${label} SOFA`}
+                  >
+                    <option value="">Select</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </label>
+              ))}
+            </div>
+            <p className="mt-2 text-sm text-slate-800">SOFA total: {sofaTotal === null ? '—' : `${sofaTotal} / 24`}</p>
+            <label className="mt-2 flex items-center gap-2 text-sm text-slate-800">
+              <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={suspectedInfection} onChange={(e) => setSuspectedInfection(e.target.checked)} />
+              Suspected infection
+            </label>
+            <div className="mt-3 space-y-2">
+              {['RR >=22', 'Altered mentation', 'SBP <=100'].map((label, index) => (
+                <label key={label} className="flex items-center gap-2 text-sm text-slate-800">
+                  <input
+                    type="checkbox"
+                    className="h-5 w-5 shrink-0 rounded border-slate-300"
+                    checked={qsofa[index]}
+                    onChange={(e) => setQsofa(qsofa.map((item, itemIndex) => (itemIndex === index ? e.target.checked : item)))}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {sepsisFlag ? <p>Sepsis/organ dysfunction (Sepsis-3) — high risk of Type A lactic acidosis.</p> : null}
+              {qsofaFlag ? <p>Screen positive — assess for sepsis/ICU.</p> : null}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-white p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">E — External toxins</h3>
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {['Methanol', 'Ethylene glycol', 'Salicylate', 'Paraldehyde', 'Propylene glycol', 'Snake bite/envenomation', 'Other drugs/poisons'].map((toxin) => (
+                <label key={toxin} className="flex items-center gap-2 text-sm text-slate-800">
+                  <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={toxins.includes(toxin)} onChange={() => toggleItem(toxins, toxin, setToxins)} />
+                  {toxin}
+                </label>
+              ))}
+            </div>
+            <label className="mt-3 block text-sm font-medium text-slate-700">
+              Osmolar gap (mOsm/kg)
+              <input className={inputClass} inputMode="decimal" value={osmolarGapRaw} onChange={(e) => setOsmolarGapRaw(e.target.value)} aria-label="Osmolar gap (mOsm/kg)" />
+            </label>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {osmolarOk && osmolarGap > 10 ? <p>Raised osmolar gap — suspect toxic alcohol.</p> : null}
+              {toxicAlcohol && osmolarOk && osmolarGap > 10 ? <p>Toxic alcohol HAGMA.</p> : null}
+              {toxinBadge ? (
+                <p>
+                  <span className="inline-block rounded bg-green-800 px-2 py-1 font-bold text-yellow-300">{toxinBadge}</span>
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </div>
+        <p className="mt-3 break-words text-xs text-slate-500">
+          HAGMA is a gap pattern, not a final cause. Confirm with blood BHB, lactate, creatinine/eGFR, urine output, SOFA/sepsis screen, and toxin history. Do not diagnose DKA/EKA from glucose alone.
+        </p>
+      </section>
+    ) : null}
+
     <p className="text-sm">
       <Link href="/calculators/ards" className="font-medium text-teal-800 underline">
         ARDS &amp; Oxygenation Calculator
       </Link>
     </p>
+
     <div className="flex flex-wrap gap-3">
       <button
         type="button"
