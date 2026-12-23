@@ -63,6 +63,13 @@ export default function AcidBaseCalculator() {
   const [qsofa, setQsofa] = useState([false, false, false]);
   const [toxins, setToxins] = useState<string[]>([]);
   const [osmolarGapRaw, setOsmolarGapRaw] = useState('');
+  const [uNaRaw, setUNaRaw] = useState('');
+  const [uKRaw, setUKRaw] = useState('');
+  const [uClRaw, setUClRaw] = useState('');
+  const [kRaw, setKRaw] = useState('');
+  const [urinePhRaw, setUrinePhRaw] = useState('');
+  const [fanconiFeatures, setFanconiFeatures] = useState(false);
+  const [diabeticNephropathyArb, setDiabeticNephropathyArb] = useState(false);
 
   const result = useMemo(() => {
     const ph = parseOptional(phRaw);
@@ -131,6 +138,13 @@ export default function AcidBaseCalculator() {
     setQsofa([false, false, false]);
     setToxins([]);
     setOsmolarGapRaw('');
+    setUNaRaw('');
+    setUKRaw('');
+    setUClRaw('');
+    setKRaw('');
+    setUrinePhRaw('');
+    setFanconiFeatures(false);
+    setDiabeticNephropathyArb(false);
   }
 
   function toggleItem(list: string[], item: string, setList: (next: string[]) => void) {
@@ -203,6 +217,39 @@ export default function AcidBaseCalculator() {
   }
   const severe = agForImpression !== null && chosenHco3 !== null && (agForImpression > 20 || chosenHco3 < 10);
   const showStep5 = anionGap !== null && anionGap > 12;
+  const showStep6 =
+    result.ready &&
+    result.ph < 7.35 &&
+    chosenHco3 !== null &&
+    chosenHco3 < 22 &&
+    agForImpression !== null &&
+    agForImpression >= 8 &&
+    agForImpression <= 12 &&
+    (anionGap === null || anionGap <= 12);
+
+  const uNa = parseOptional(uNaRaw);
+  const uK = parseOptional(uKRaw);
+  const uCl = parseOptional(uClRaw);
+  const uNaOk = uNa !== null && !Number.isNaN(uNa);
+  const uKOk = uK !== null && !Number.isNaN(uK);
+  const uClOk = uCl !== null && !Number.isNaN(uCl);
+  const uagReady = uNaOk && uKOk && uClOk;
+  const uag = uagReady && uNa !== null && uK !== null && uCl !== null ? uNa + uK - uCl : null;
+  let uagText = '';
+  if (uag !== null) {
+    if (uag < 0) uagText = 'Negative UAG — gut bicarbonate loss (diarrhoea).';
+    else if (uag > 0) uagText = 'Positive UAG — RTA pattern.';
+    else uagText = 'UAG = 0: borderline, interpret with context.';
+  }
+
+  const serumK = parseOptional(kRaw);
+  const serumKOk = serumK !== null && !Number.isNaN(serumK);
+  const urinePh = parseOptional(urinePhRaw);
+  const urinePhOk = urinePh !== null && !Number.isNaN(urinePh);
+  const type1Pattern = serumKOk && urinePhOk && serumK !== null && urinePh !== null && serumK < 3.5 && urinePh > 5.5;
+  const type2Pattern = serumKOk && serumK !== null && serumK < 3.5 && fanconiFeatures;
+  const type4Pattern = serumKOk && serumK !== null && serumK > 5.0 && diabeticNephropathyArb;
+  const highKCaution = serumKOk && serumK !== null && serumK > 5.0;
 
   const bhb = parseOptional(bhbRaw);
   const bhbOk = bhb !== null && !Number.isNaN(bhb) && bhb >= 0;
@@ -645,6 +692,89 @@ export default function AcidBaseCalculator() {
         </div>
         <p className="mt-3 break-words text-xs text-slate-500">
           HAGMA is a gap pattern, not a final cause. Confirm with blood BHB, lactate, creatinine/eGFR, urine output, SOFA/sepsis screen, and toxin history. Do not diagnose DKA/EKA from glucose alone.
+        </p>
+      </section>
+    ) : null}
+
+    {showStep6 ? (
+      <section className="rounded-2xl border border-slate-300 bg-white p-4">
+        <h2 className="!mt-0 !mb-0 text-base font-semibold text-slate-900">Step 6 — NAGMA Cause Work-Up (Normal Anion Gap 8–12)</h2>
+        <div className="mt-3 space-y-3">
+          <div className="rounded-xl border border-slate-300 bg-blue-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">A — GI bicarbonate loss</h3>
+            <div className="mt-2 space-y-1 break-words text-sm text-slate-800">
+              <p>Causes: diarrhoea, gut fistula, laxative abuse.</p>
+              <p>Expected: UAG negative, urine pH &lt; 5.5.</p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-teal-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">B — RTA</h3>
+            <div className="mt-2 space-y-1 break-words text-sm text-slate-800">
+              <p>Type 1 distal: low K, urine pH &gt; 5.5 during acidosis, stones/nephrocalcinosis.</p>
+              <p>Type 2 proximal: low K, Fanconi features (glycosuria with normal blood glucose, phosphaturia, aminoaciduria), variable urine pH.</p>
+              <p>Type 4: high K, diabetic nephropathy, ARBs (for example telmisartan), ACEi, NSAIDs, spironolactone, adrenal insufficiency, obstruction.</p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-amber-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">C — Saline / chloride-rich fluids</h3>
+            <p className="mt-2 break-words text-sm text-slate-800">High Cl, recent 0.9% saline.</p>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-purple-50 p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">D — Urine Anion Gap (UAG) calculator</h3>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <label className="block text-sm font-medium text-slate-700">
+                UNa (mmol/L)
+                <input className={inputClass} inputMode="decimal" value={uNaRaw} onChange={(e) => setUNaRaw(e.target.value)} aria-label="UNa (mmol/L)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                UK (mmol/L)
+                <input className={inputClass} inputMode="decimal" value={uKRaw} onChange={(e) => setUKRaw(e.target.value)} aria-label="UK (mmol/L)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                UCl (mmol/L)
+                <input className={inputClass} inputMode="decimal" value={uClRaw} onChange={(e) => setUClRaw(e.target.value)} aria-label="UCl (mmol/L)" />
+              </label>
+            </div>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {uag !== null ? <p>UAG = {uag.toFixed(1)} mmol/L</p> : <p>Enter UNa, UK, and UCl to calculate UAG.</p>}
+              {uagText ? <p>{uagText}</p> : null}
+              <p className="text-xs text-slate-500">UAG = (UNa + UK) − UCl. Unreliable with ketonuria, diuretics, or recent saline.</p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 bg-white p-3">
+            <h3 className="!mt-0 !mb-0 text-sm font-semibold text-slate-900">E — Potassium &amp; Urine pH quick pattern</h3>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-sm font-medium text-slate-700">
+                K (mmol/L)
+                <input className={inputClass} inputMode="decimal" value={kRaw} onChange={(e) => setKRaw(e.target.value)} aria-label="K (mmol/L)" />
+              </label>
+              <label className="block text-sm font-medium text-slate-700">
+                Urine pH
+                <input className={inputClass} inputMode="decimal" value={urinePhRaw} onChange={(e) => setUrinePhRaw(e.target.value)} aria-label="Urine pH" />
+              </label>
+            </div>
+            <label className="mt-3 flex items-center gap-2 text-sm text-slate-800">
+              <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={fanconiFeatures} onChange={(e) => setFanconiFeatures(e.target.checked)} />
+              Fanconi features
+            </label>
+            <label className="mt-2 flex items-center gap-2 text-sm text-slate-800">
+              <input type="checkbox" className="h-5 w-5 shrink-0 rounded border-slate-300" checked={diabeticNephropathyArb} onChange={(e) => setDiabeticNephropathyArb(e.target.checked)} />
+              Diabetic nephropathy / ARB
+            </label>
+            <div className="mt-3 space-y-2 break-words text-sm text-slate-800">
+              {type1Pattern ? <p>Type 1 distal RTA pattern.</p> : null}
+              {type2Pattern ? <p>Type 2 proximal RTA pattern.</p> : null}
+              {type4Pattern ? <p>Type 4 RTA pattern.</p> : null}
+              {highKCaution ? <p>High K with acidosis is not automatically Type 4 RTA.</p> : null}
+            </div>
+          </div>
+        </div>
+        <p className="mt-3 break-words text-xs text-slate-500">
+          RTA gives a normal anion gap, not a low gap. High K in a diabetic with acidosis is not automatically Type 4 RTA — recheck after insulin and fluids. UAG is unreliable with ketonuria or diuretics.
         </p>
       </section>
     ) : null}
