@@ -140,6 +140,15 @@ export default function AbgAlkalosisCalculator() {
           </Link>
         </div>
 
+        <div className="rounded-lg border border-amber-400 bg-amber-50 p-3 text-sm text-amber-950 whitespace-pre-line">
+          {`Venous blood gas (VBG) sample?
+• pH: add 0.03–0.04 to estimate arterial pH
+• PaCO2: add 4–6 mmHg (VBG 33 ≈ arterial 37–39, normal)
+• HCO3-: use as printed/calculated (unchanged)
+• Anion Gap & Delta Ratio: unchanged
+• NEVER use venous PaO2 for hypoxaemia or ARDS — get an ABG or SpO2`}
+        </div>
+
         <section className={`${tileClass} bg-blue-50`}>
           <h2 className="mb-3 text-base font-bold text-slate-900">ABG Inputs</h2>
           <div className="grid gap-3 sm:grid-cols-2">

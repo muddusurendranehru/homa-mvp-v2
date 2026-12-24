@@ -163,6 +163,16 @@ export default function ArdsOxygenationCalculator() {
           </p>
         </header>
 
+        <div className="rounded-lg border border-amber-400 bg-amber-50 p-3 text-sm text-amber-950 whitespace-pre-line">
+          {`Venous blood gas (VBG) sample?
+• pH: add 0.03–0.04 to estimate arterial pH
+• PaCO2: add 4–6 mmHg (VBG 33 ≈ arterial 37–39, normal)
+• HCO3-: use as printed/calculated (unchanged)
+• Anion Gap & Delta Ratio: unchanged
+• NEVER use venous PaO2 for hypoxaemia or ARDS — get an ABG or SpO2
+ARDS P/F and PaO2 <60 hypoxaemia rules require an ARTERIAL sample. Do not apply ARDS grading to a venous sample.`}
+        </div>
+
         <section className="break-words rounded-xl border border-slate-300 bg-blue-50 p-4">
           <h2 className="text-base font-bold leading-tight text-slate-900">
             Basic ABG &amp; Oxygenation Status
