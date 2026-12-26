@@ -9,6 +9,9 @@ export const metadata: Metadata = {
 export default function ToolsPage() {
   return (
     <div className="min-h-screen bg-white font-sans">
+      {/* Page-scoped smooth scroll for in-page ABG jump (does not change global layouts) */}
+      <style>{`html { scroll-behavior: smooth; }`}</style>
+
       {/* Poster hero image */}
       <section className="w-full bg-[#07153a]">
         <div className="max-w-4xl mx-auto px-0 sm:px-4">
@@ -32,6 +35,12 @@ export default function ToolsPage() {
           <p className="text-lg text-gray-600">
             Use our free tools to assess your metabolic health risk.
           </p>
+          <a
+            href="#clinician-abg-calculators"
+            className="mt-4 inline-flex max-w-full items-center justify-center rounded border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Jump to Clinician ABG Calculators (Acid-Base / Alkalosis / ARDS) -&gt;
+          </a>
           <a
             href="https://wa.me/919963721999?text=Hi%2C%20I%27m%20interested%20in%20the%20Diabetes%20Reversal%20program"
             target="_blank"
@@ -136,6 +145,10 @@ export default function ToolsPage() {
             </Link>
           </section>
 
+          <div
+            id="clinician-abg-calculators"
+            className="scroll-mt-24"
+          >
           <section className="mb-12 p-6 border rounded-lg bg-gray-50">
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Acid-Base Calculator</h2>
             <p className="text-gray-700 mb-4">
@@ -176,6 +189,7 @@ export default function ToolsPage() {
               Open ARDS &amp; Oxygenation Calculator
             </Link>
           </section>
+          </div>
 
           {/* Final CTA */}
           <div className="bg-green-50 p-6 rounded-lg text-center">
