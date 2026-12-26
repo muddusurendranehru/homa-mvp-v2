@@ -152,6 +152,15 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
   const [mobileSaving, setMobileSaving] = useState(false);
   const [mobileError, setMobileError] = useState<string | null>(null);
   const [mobileSavedNote, setMobileSavedNote] = useState(false);
+  const [earnedCoins, setEarnedCoins] = useState(0);
+  const [readyCoins, setReadyCoins] = useState(0);
+  const [staffLinked, setStaffLinked] = useState(false);
+  const [redeemEnabled, setRedeemEnabled] = useState(false);
+  const [coinsBlocked, setCoinsBlocked] = useState(false);
+  const [redeemCode, setRedeemCode] = useState<string | null>(null);
+  const [redeemExpires, setRedeemExpires] = useState<string | null>(null);
+  const [redeemBusy, setRedeemBusy] = useState(false);
+  const [redeemError, setRedeemError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!clerkLoaded) return;
@@ -163,6 +172,10 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         setBaseline({ kind: 'sign_in' });
         setJourney(emptyJourney());
         setCoins(0);
+        setEarnedCoins(0);
+        setReadyCoins(0);
+        setStaffLinked(false);
+        setRedeemCode(null);
         setHabits({ exercise: false, water: false, sleep: false });
         return;
       }
@@ -199,6 +212,29 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         setMealsToday(typeof data.mealsToday === 'number' ? data.mealsToday : 0);
         setTrackerLoaded(data.success === true && data.message !== NO_TRACKER_MESSAGE);
         setMobileOnFile(!!data.mobile_number?.trim());
+
+        try {
+          const coinsRes = await fetch('/api/patient/coins', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          });
+          if (!cancelled && coinsRes.ok) {
+            const c = (await coinsRes.json()) as {
+              earned?: number;
+              ready_to_use?: number;
+              staff_linked?: boolean;
+              redeem_enabled?: boolean;
+              blocked?: boolean;
+            };
+            setEarnedCoins(Number(c.earned ?? 0) || 0);
+            setReadyCoins(Number(c.ready_to_use ?? 0) || 0);
+            setStaffLinked(!!c.staff_linked);
+            setRedeemEnabled(!!c.redeem_enabled);
+            setCoinsBlocked(!!c.blocked);
+          }
+        } catch {
+          /* coins split is best-effort */
+        }
       } catch {
         if (!cancelled) {
           setBaseline({ kind: 'processing' });
@@ -446,13 +482,89 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
             >
               <HomaCoinIcon />
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">HOMA Coins</p>
-              <p className="mt-1 text-3xl font-bold text-[#0D9488]">{coins}</p>
-              <p className="mt-1 text-xs text-slate-600">
-                {signedOut ? 'Get 50 welcome coins when you sign in' : 'Includes 50 welcome coins 🎉'}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">{coinsHint}</p>
+              {signedOut ? (
+                <>
+                  <p className="mt-1 text-3xl font-bold text-[#0D9488]">{coins}</p>
+                  <p className="mt-1 text-xs text-slate-600">Get 50 welcome coins when you sign in</p>
+                </>
+              ) : (
+                <>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div>
+                      <p className="text-[11px] font-medium text-slate-500">Earned</p>
+                      <p className="text-2xl font-bold text-[#0D9488]">{earnedCoins || coins}</p>
+                      <p className="text-[10px] text-slate-500">Welcome + habits</p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-medium text-slate-500">Ready to use</p>
+                      <p className="text-2xl font-bold text-amber-600">{readyCoins}</p>
+                      <p className="text-[10px] text-slate-500">Staff grants only</p>
+                    </div>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">{coinsHint}</p>
+                  {coinsBlocked && (
+                    <p className="mt-2 text-xs font-medium text-red-600">Coin redemption blocked for this account.</p>
+                  )}
+                  {!signedOut && staffLinked && redeemEnabled && !coinsBlocked && (
+                    <div className="mt-3 space-y-2">
+                      <button
+                        type="button"
+                        disabled={redeemBusy || readyCoins < 10}
+                        onClick={async () => {
+                          setRedeemBusy(true);
+                          setRedeemError(null);
+                          try {
+                            const res = await fetch('/api/patient/redeem/create', {
+                              method: 'POST',
+                              credentials: 'same-origin',
+                            });
+                            const data = await res.json();
+                            if (!res.ok) {
+                              setRedeemError(data.error || 'Could not create code');
+                              setRedeemCode(null);
+                              return;
+                            }
+                            setRedeemCode(String(data.code));
+                            setRedeemExpires(data.expires_at ? String(data.expires_at) : null);
+                            if (typeof data.ready_to_use === 'number') setReadyCoins(data.ready_to_use);
+                          } catch {
+                            setRedeemError('Network error');
+                          } finally {
+                            setRedeemBusy(false);
+                          }
+                        }}
+                        className="w-full rounded-xl bg-[#0D9488] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                      >
+                        {redeemBusy ? 'Creating…' : 'Redeem at lab'}
+                      </button>
+                      {redeemError && <p className="text-xs text-red-600">{redeemError}</p>}
+                      {redeemCode && (
+                        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-center">
+                          <p className="text-xs text-amber-800">Show this code at HOMA Lab (10 min, one use)</p>
+                          <p className="mt-1 font-mono text-2xl font-bold tracking-widest text-amber-950">
+                            {redeemCode}
+                          </p>
+                          {redeemExpires && (
+                            <p className="mt-1 text-[10px] text-amber-700">
+                              Expires {new Date(redeemExpires).toLocaleTimeString()}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {!signedOut && !staffLinked && (
+                    <p className="mt-2 text-xs text-slate-500">
+                      Ask clinic staff to link your mobile before redeeming Ready-to-use coins.
+                    </p>
+                  )}
+                  {!signedOut && staffLinked && !redeemEnabled && (
+                    <p className="mt-2 text-xs text-slate-500">Lab redemption is currently turned off.</p>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>

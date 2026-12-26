@@ -21,8 +21,9 @@ function hostnameLooksLikeRender(req: NextRequest): boolean {
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
   '/profile(.*)',
-  '/staff(.*)', // staff dashboard: must be signed in (allowlist checked in /api/staff)
-  '/lab-redeem(.*)', // lab coin redeem: signed-in Clerk user only
+  '/staff(.*)', // staff dashboard: signed in; allowlist checked in page + APIs
+  '/lab-redeem(.*)', // lab redeem: signed in; ADMIN_EMAILS checked in page + APIs
+  '/admin((?!/blog).*)', // admin patients (not blog CMS — that stays public + password)
 ]);
 
 export default clerkMiddleware(async (auth, req: NextRequest) => {
