@@ -82,7 +82,7 @@ const STEPS = [
     accent: 'from-emerald-600 to-green-600',
     body: (
       <p className="text-sm text-slate-600">
-        Sign in securely with Google. Start ticking your daily habits, earning HOMA Coins, and saving your
+        Sign in securely with Google. Start ticking your daily habits, earning HOMA Coins, and caring for your
         target organs.
       </p>
     ),

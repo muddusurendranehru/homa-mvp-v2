@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuth } from '@clerk/nextjs';
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ClinicalBaselineStrip, { type ClinicalBaselineData } from '@/components/ClinicalBaselineStrip';
 import {
@@ -84,6 +85,24 @@ type PatientTrackerProps = {
   /** Optional server-rendered payload so baseline shows before client hydration. */
   initialPatientMe?: PatientMeResponse | null;
 };
+
+function HomaCoinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#F59E0B" />
+      <circle cx="12" cy="12" r="7.25" fill="none" stroke="#B45309" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="5.4" fill="#FBBF24" />
+      <path
+        d="M12 7.4v9.2M9.4 9.2h3.4c1.2 0 2.1.8 2.1 1.9s-.9 1.9-2.1 1.9H9.6"
+        fill="none"
+        stroke="#92400E"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function baselineFromPatientMe(me: PatientMeResponse | null | undefined): BaselineState {
   if (!me) return { kind: 'loading' };
@@ -341,6 +360,14 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
 
   return (
     <div className="space-y-6 pb-8">
+      <div className="flex flex-wrap items-center justify-end">
+        <Link
+          href="/fridge-chart"
+          className="inline-flex items-center justify-center rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-teal-800"
+        >
+          Print 30-Day Fridge Chart
+        </Link>
+      </div>
       {showMobileCard && (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Add your mobile number</h2>
@@ -414,15 +441,17 @@ export default function PatientTracker({ initialPatientMe = null }: PatientTrack
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
           <div className="flex items-start gap-3">
             <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-xl"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50"
               aria-hidden
             >
-              🪙
+              <HomaCoinIcon />
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">HOMA Coins</p>
               <p className="mt-1 text-3xl font-bold text-[#0D9488]">{coins}</p>
-              <p className="mt-1 text-xs text-slate-600">Includes 50 welcome coins 🎉</p>
+              <p className="mt-1 text-xs text-slate-600">
+                {signedOut ? 'Get 50 welcome coins when you sign in' : 'Includes 50 welcome coins 🎉'}
+              </p>
               <p className="mt-1 text-xs text-slate-500">{coinsHint}</p>
             </div>
           </div>
