@@ -47,6 +47,20 @@ export default function ToolsPage() {
       <main className="py-12 px-4">
         <div className="max-w-4xl mx-auto">
 
+          {/* HOMA Body Check */}
+          <section className="mb-12 p-6 border rounded-lg bg-gray-50">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">HOMA Body Check: Measure. Know. Act.</h2>
+            <p className="text-gray-700 mb-4">
+              Free. Nothing is saved. Fill only what you have: tape, BIA or DEXA, strength, and blood tests.
+            </p>
+            <Link
+              href="/tools/body-check"
+              className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Open Body Check
+            </Link>
+          </section>
+
           {/* HOMA-IR Calculator */}
           <section className="mb-12 p-6 border rounded-lg bg-gray-50">
             <h2 className="text-2xl font-bold text-gray-800 mb-4">HOMA-IR Calculator</h2>
