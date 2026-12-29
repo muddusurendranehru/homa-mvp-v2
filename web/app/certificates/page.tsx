@@ -21,8 +21,8 @@ export default function CertificatesPage() {
   const [certificateId, setCertificateId] = useState(() => createCertificateId(new Date().getFullYear()));
   const [awardDate, setAwardDate] = useState("");
   const [city, setCity] = useState("");
-  const [coChairmanName, setCoChairmanName] = useState("Dr. Vamsee Krishna");
-  const [registrarName, setRegistrarName] = useState("Dr. Basavaraj Naik");
+  const [coChairmanName, setCoChairmanName] = useState("Dr. P. Vamsee Krishna");
+  const [registrarName, setRegistrarName] = useState("Dr. Basawaraj R. Puranik");
   const [coChairmanSignature, setCoChairmanSignature] = useState("");
   const [registrarSignature, setRegistrarSignature] = useState("");
   const [coChairmanFileKey, setCoChairmanFileKey] = useState(0);
