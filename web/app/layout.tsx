@@ -13,6 +13,7 @@ import HeaderUtilityBar from '@/components/HeaderUtilityBar'
 import OnboardingDemo from '@/components/OnboardingDemo'
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration'
 import SiteFooterNav from '@/components/SiteFooterNav'
+import AnalyticsClickTracker from "@/components/AnalyticsClickTracker";
 import {
   BookConsultationHeaderLink,
   BookConsultationMobileBar,
@@ -287,6 +288,7 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
+        <AnalyticsClickTracker />
         <ClerkProvider signInFallbackRedirectUrl="/tracker" signUpFallbackRedirectUrl="/tracker">
         <AuthProvider>
           {/* Service Worker Registration for PWA */}
