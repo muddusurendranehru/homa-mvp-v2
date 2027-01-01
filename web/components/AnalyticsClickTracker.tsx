@@ -31,7 +31,7 @@ export default function AnalyticsClickTracker() {
           eventName = "whatsapp_click";
         } else if (pathname === "/pay" || pathname === "/pay/" || text.includes("book consultation")) {
           eventName = "book_consultation_click";
-        } else if (pathname.startsWith("/calculators/")) {
+        } else if (pathname.startsWith("/tools/")) {
           eventName = "calculator_open";
         } else if (hostname === "forms.gle" || (hostname === "docs.google.com" && pathname.startsWith("/forms"))) {
           eventName = "volunteer_form_open";
