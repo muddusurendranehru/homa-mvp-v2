@@ -260,8 +260,8 @@ export default function HomePageClient() {
       <FreeHealthTools />
       <ValueProposition />
       <WhyHomaVideos />
-      <OldVsNewModel />
       <HomaProgramSection />
+      <OldVsNewModel />
       <CaseResultsSection />
       <HowItWorks />
       <PatientCommunitiesSection />
