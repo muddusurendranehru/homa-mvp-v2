@@ -256,9 +256,9 @@ export default function HomePageClient() {
       <HomeFadeIn />
       {/* HOME HERO START */}
       <HomeHero />
-      <ValueProposition />
             <FreeChecksGrid />
       <FreeHealthTools />
+      <ValueProposition />
       <WhyHomaVideos />
       <OldVsNewModel />
       <HomaProgramSection />

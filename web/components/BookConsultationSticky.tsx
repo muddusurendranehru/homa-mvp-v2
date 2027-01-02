@@ -26,28 +26,35 @@ export function BookConsultationMobileBar() {
   }
 
   return (
-    <div
-      className="bc-mobile-wrap md:hidden"
-      style={{
-        position: 'fixed',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 9990,
-        padding: '10px 14px calc(10px + env(safe-area-inset-bottom))',
-        background: 'linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.92) 28%)',
-        pointerEvents: 'none',
-      }}
-    >
-      <a
-        href={BOOK_CONSULT_WA}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex w-full min-h-[48px] items-center justify-center rounded-[14px] bg-[#f97316] text-base font-extrabold text-white no-underline shadow-lg active:scale-[0.98]"
-        style={{ pointerEvents: 'auto', boxShadow: '0 8px 24px rgba(249, 115, 22, 0.45)' }}
+    <>
+      <div
+        className="md:hidden"
+        aria-hidden="true"
+        style={{ height: 'calc(68px + env(safe-area-inset-bottom, 0px))' }}
+      />
+      <div
+        className="bc-mobile-wrap md:hidden"
+        style={{
+          position: 'fixed',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 9990,
+          padding: '10px 14px calc(10px + env(safe-area-inset-bottom))',
+          background: 'linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.92) 28%)',
+          pointerEvents: 'none',
+        }}
       >
-        Book Consultation
-      </a>
-    </div>
+        <a
+          href={BOOK_CONSULT_WA}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full min-h-[48px] items-center justify-center rounded-[14px] bg-[#f97316] text-base font-extrabold text-white no-underline shadow-lg active:scale-[0.98]"
+          style={{ pointerEvents: 'auto', boxShadow: '0 8px 24px rgba(249, 115, 22, 0.45)' }}
+        >
+          Book Consultation
+        </a>
+      </div>
+    </>
   );
 }

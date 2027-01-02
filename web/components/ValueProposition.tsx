@@ -12,9 +12,7 @@ export default function ValueProposition() {
               Why is HOMA different?
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-8">
-              <span className="font-semibold text-slate-800">₹3 Crores and 8 years of clinical research</span> built a precision sub-typing system that finds which of <span className="font-semibold text-slate-800">32 metabolic subtypes</span> you have, using Indian cutoffs. 
-              <br className="hidden sm:block" />
-              Developed by <span className="font-semibold text-slate-800">Dr. Muddu Surendra Nehru, MD</span>, Professor of Medicine with <span className="font-semibold text-slate-800">32+ years of experience</span>.
+              ₹3 Crores and 8 years of clinical research built a precision sub-typing system with 32 metabolic subtypes using Indian cutoffs. Developed by Dr. Muddu Surendra Nehru, MD — Professor of Medicine, 30+ years of experience.
             </p>
             <div className="inline-flex items-center">
               <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-50 border border-teal-200 text-teal-700 font-bold text-sm sm:text-base">
