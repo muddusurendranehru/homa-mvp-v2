@@ -117,14 +117,13 @@ export function FreeScreeningCamps() {
       </div>
       <PhotoGrid photos={screening} />
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-        <a href="/health-check" className="block text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-3 rounded-lg">Book a health check</a>
-        <a href="https://wa.me/919963721999?text=Hi%20HOMA%2C%20I%20am%20interested%20in%20free%20screening%20camps" target="_blank" rel="noopener noreferrer" className="block text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg">WhatsApp: I'm interested</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScFyqzVxG4DzDlEgCHFlwNnPbo6Iz1jHLPHrxdQKQBwA9fEcQ/viewform" target="_blank" rel="noopener noreferrer" className="block text-center bg-[#07153a] hover:bg-[#0D2B4E] text-white font-semibold px-5 py-3 rounded-lg">Volunteer / Join</a>
-        <a href="https://wa.me/919963721999?text=Hi%20HOMA%2C%20I%20would%20like%20to%20donate%20%2F%20support%20free%20screening%20camps" target="_blank" rel="noopener noreferrer" className="block text-center border-2 border-[#07153a] text-[#07153a] hover:bg-gray-50 font-semibold px-5 py-3 rounded-lg">Donate / Support</a>
+        <a href="/health-check" className="flex items-center justify-center min-h-[44px] text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-3 rounded-lg">Try Free Health Check →</a>
+        <a href="https://wa.me/919963721999?text=Hi%20HOMA%2C%20I%20am%20interested%20in%20free%20screening%20camps" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center min-h-[44px] text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg">WhatsApp: I'm interested</a>
       </div>
-      <p className="text-center mt-4">
-        <a href="/normal-values" className="text-[#0D2B4E] font-semibold underline">Cutoff values: BMI, waist, and daily needs</a>
-      </p>
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-xl mx-auto">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScFyqzVxG4DzDlEgCHFlwNnPbo6Iz1jHLPHrxdQKQBwA9fEcQ/viewform" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center min-h-[44px] text-center border border-[#07153a] text-[#07153a] hover:bg-gray-50 text-sm font-medium px-4 py-2 rounded-lg">Become a Health Volunteer →</a>
+        <a href="https://wa.me/919963721999?text=Hi%20HOMA%2C%20I%20would%20like%20to%20donate%20%2F%20support%20free%20screening%20camps" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center min-h-[44px] text-center border border-[#07153a] text-[#07153a] hover:bg-gray-50 text-sm font-medium px-4 py-2 rounded-lg">Donate / Support</a>
+      </div>
     </section>
   );
 }
@@ -160,6 +159,41 @@ export function MendTrustAward() {
           <a href="/conferences" className="text-[#0d9488] font-semibold underline hover:text-[#0f766e]">
             See all conference &amp; lecture photos →
           </a>
+        </p>
+        <div className="mt-8 grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 max-w-4xl mx-auto">
+          <div className="relative w-full overflow-hidden rounded-lg bg-gray-100 aspect-[4/3]">
+            <Image
+              src="/images/home-sections/lions-club-talk-panel.webp"
+              alt="Dr Muddu Surendra Nehru, M.D., speaking on diabetes, obesity and heart health at Lions Club, Hyderabad"
+              fill
+              sizes="(max-width: 399px) 100vw, (max-width: 1023px) 50vw, 320px"
+              className="object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+          <div className="relative w-full overflow-hidden rounded-lg bg-gray-100 aspect-[4/3]">
+            <Image
+              src="/images/home-sections/lions-club-talk-audience.webp"
+              alt="Dr Muddu Surendra Nehru, M.D., speaking on diabetes, obesity and heart health at Lions Club, Hyderabad"
+              fill
+              sizes="(max-width: 399px) 100vw, (max-width: 1023px) 50vw, 320px"
+              className="object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+          <div className="relative w-full overflow-hidden rounded-lg bg-gray-100 aspect-[4/3]">
+            <Image
+              src="/images/home-sections/lions-club-felicitation.webp"
+              alt="Dr Muddu Surendra Nehru, M.D., felicitated after his guest lecture on central obesity and HOMA-IR, Lions Club, Hyderabad"
+              fill
+              sizes="(max-width: 399px) 100vw, (max-width: 1023px) 50vw, 320px"
+              className="object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <p className="mt-3 text-xs md:text-sm text-gray-700 text-center leading-snug">
+          Dr Muddu Surendra Nehru, M.D., guest lecture on diabetes, obesity and heart health, Lions Club, Hyderabad.
         </p>
       </div>
     </section>

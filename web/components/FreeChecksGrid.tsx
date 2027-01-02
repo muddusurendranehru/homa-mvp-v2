@@ -29,6 +29,12 @@ export default function FreeChecksGrid() {
             </div>
           ))}
         </div>
+        <div className="mt-8 bg-emerald-50 rounded-2xl border border-emerald-200 p-6 md:p-8 text-center max-w-full">
+          <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2 break-words">INDIAN CUTOFFS • DOCTOR-LED</p>
+          <h3 className="text-2xl font-extrabold text-slate-900 mb-3 break-words">Are you using the wrong BMI & waist chart?</h3>
+          <p className="text-gray-600 mb-6 break-words max-w-3xl mx-auto">Most charts use Western cutoffs. See the Indian BMI, waist and clinic cutoff values used at HOMA. Tap any slide to open it large.</p>
+          <Link href="/normal-values" className="inline-flex items-center justify-center min-h-[44px] max-w-full bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 text-center break-words">See Indian Cutoff Values →</Link>
+        </div>
         <div className="mt-8 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 text-left max-w-full">
           <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2 break-words">HOMA BODY CHECK • FREE SCREENING</p>
           <h3 className="text-2xl font-extrabold text-slate-900 mb-3 break-words">Get Your Personal Screening Summary (Free)</h3>
