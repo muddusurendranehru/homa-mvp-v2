@@ -7,15 +7,17 @@ const TRIBES = [
     desc: "Join patients on a doctor-guided path to Type 2 diabetes remission. Track your HbA1c weekly and win.",
     btn: "Join Free →",
     img: "/images/tribes/diabetes-gladiators.jpg",
+    pos: "center 27%",
     accent: "#4ade80",
     link: "https://chat.whatsapp.com/IfeG6QI8Ia6ArRFlxwqxMp",
   },
   {
     name: "Hypertension Heroes",
     cat: "Blood Pressure Control",
-    desc: "Master BP control without fear. Share lifestyle wins, track your daily readings, and learn precision protocols.",
+    desc: "Track your BP readings, follow a simple diet and lifestyle plan, and get doctor-guided next steps.",
     btn: "Join Free →",
     img: "/images/tribes/hypertension-heroes.jpg",
+    pos: "center 0%",
     accent: "#c084fc",
     link: "https://chat.whatsapp.com/Cpk5Wrq6bw25CpbFhMd2Ab",
   },
@@ -25,6 +27,7 @@ const TRIBES = [
     desc: "Specialised support for women balancing thyroid, PCOS, insulin resistance and heart health.",
     btn: "Join Free →",
     img: "/images/tribes/lady-lions.png",
+    pos: "center 18%",
     accent: "#fbbf24",
     link: "https://chat.whatsapp.com/Jy7b3h8iMzpAySmJj4pc1z",
   },
@@ -75,51 +78,44 @@ export default function PatientCommunitiesSection() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
           gap: "16px",
           maxWidth: "960px",
           margin: "0 auto 32px",
+          width: "100%",
         }}
       >
         {TRIBES.map((tribe) => (
           <div
             key={tribe.name}
             style={{
-              position: "relative",
               borderRadius: "16px",
               overflow: "hidden",
-              minHeight: "260px",
               border: `1px solid ${tribe.accent}30`,
+              background: "#0b1f4d",
+              maxWidth: "100%",
             }}
           >
             <div
               style={{
-                position: "absolute",
-                inset: 0,
+                aspectRatio: "5 / 4",
+                width: "100%",
+                overflow: "hidden",
                 backgroundImage: `url(${tribe.img})`,
                 backgroundSize: "cover",
-                backgroundPosition: "center",
+                backgroundPosition: tribe.pos,
+                backgroundRepeat: "no-repeat",
               }}
             />
             <div
               style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.85) 100%)",
-              }}
-            />
-            <div
-              style={{
-                position: "relative",
-                zIndex: 1,
                 padding: "16px",
                 display: "flex",
                 flexDirection: "column",
-                minHeight: "260px",
+                background: "#0b1f4d",
               }}
             >
-              <div style={{ display: "flex", gap: "6px" }}>
+              <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
                 <span
                   style={{
                     background: "rgba(0,0,0,0.6)",
@@ -150,47 +146,48 @@ export default function PatientCommunitiesSection() {
                   FREE
                 </span>
               </div>
-              <div style={{ marginTop: "auto" }}>
-                <div
-                  style={{
-                    fontSize: "9px",
-                    fontWeight: 700,
-                    letterSpacing: "1.5px",
-                    textTransform: "uppercase",
-                    color: tribe.accent,
-                    marginBottom: "4px",
-                  }}
-                >
-                  {tribe.cat}
-                </div>
-                <div style={{ fontSize: "18px", fontWeight: 800, color: "#fff", marginBottom: "6px" }}>
-                  {tribe.name}
-                </div>
-                <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)", marginBottom: "12px" }}>
-                  {tribe.desc}
-                </div>
-                <a
-                  href={tribe.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "6px",
-                    background: "#25D366",
-                    color: "#fff",
-                    fontWeight: 700,
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    padding: "9px",
-                    borderRadius: "8px",
-                    textDecoration: "none",
-                  }}
-                >
-                  {tribe.btn}
-                </a>
+              <div
+                style={{
+                  fontSize: "9px",
+                  fontWeight: 700,
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  color: tribe.accent,
+                  marginBottom: "4px",
+                }}
+              >
+                {tribe.cat}
               </div>
+              <div style={{ fontSize: "18px", fontWeight: 800, color: "#fff", marginBottom: "6px" }}>
+                {tribe.name}
+              </div>
+              <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)", marginBottom: "12px" }}>
+                {tribe.desc}
+              </div>
+              <a
+                href={tribe.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                  background: "#25D366",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "12px",
+                  textTransform: "uppercase",
+                  minHeight: "44px",
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  boxSizing: "border-box",
+                  width: "100%",
+                }}
+              >
+                {tribe.btn}
+              </a>
             </div>
           </div>
         ))}
