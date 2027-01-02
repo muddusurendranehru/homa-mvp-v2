@@ -96,9 +96,31 @@ const WHATSAPP =
 const tone: Record<string, string> = {
   ok: "text-green-800", warn: "text-amber-800", bad: "text-red-700", "": "text-slate-700",
 };
-const btn = "rounded-lg px-5 py-3 text-base font-semibold";
+const btn = "w-full min-w-0 rounded-lg px-5 py-3 text-base font-semibold sm:w-auto";
 const primary = btn + " bg-emerald-800 text-white";
 const secondary = btn + " border border-slate-400 bg-white text-slate-900";
+
+function screeningSummary(rows: Row[]) {
+  const checked = rows.filter((r) => r[3] === "ok" || r[3] === "warn" || r[3] === "bad");
+  const n = checked.filter((r) => r[3] === "warn" || r[3] === "bad").length;
+  const total = checked.length;
+  const main =
+    n === 0
+      ? `Screening summary: all ${total} checked values are within HOMA's Indian cutoffs.`
+      : `Screening summary: ${n} of ${total} checked values are outside HOMA's Indian cutoffs.`;
+  const muscle = rows.some(
+    (r) =>
+      (r[0] === "Grip" || r[0] === "Walking speed" || r[0] === "5 chair stands") &&
+      (r[3] === "warn" || r[3] === "bad"),
+  );
+  return { main, muscle, note: "Screening only; doctor confirmation advised.", total };
+}
+
+function summaryText(rows: Row[]) {
+  const s = screeningSummary(rows);
+  if (!s.total) return "";
+  return [s.main, s.muscle ? "Muscle strength needs attention." : "", s.note].filter(Boolean).join("\n");
+}
 
 function read(f: Record<string, string>) {
   const v: Record<string, any> = { sex: f.sex || "", method: f.method || "bia" };
@@ -124,29 +146,37 @@ export default function BodyCheck() {
   const { v, bad } = read(f);
   const rows = calc(v);
   const attention = rows.filter((r) => r[3] === "bad" || r[3] === "warn");
+  const summary = screeningSummary(rows);
+  const summaryBlock = summaryText(rows);
+  const waHref =
+    "https://wa.me/919963721999?text=" +
+    encodeURIComponent(
+      (summaryBlock ? summaryBlock + "\n" : "") +
+        rows.map((r) => `${r[0]}: ${r[1]} ${r[2]}`).join("\n"),
+    );
 
   const boxes = (list: Field[]) => (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
       {list.map((x) => (
-        <label key={x.id} className="block text-base font-medium text-slate-900">
+        <label key={x.id} className="block min-w-0 text-base font-medium text-slate-900">
           {x.label}
           <input
             type="number" inputMode="decimal" autoComplete="off" value={f[x.id] || ""}
             onChange={(e) => set(x.id, e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-400 bg-white p-3 text-lg text-slate-900"
+            className="mt-1 w-full min-w-0 rounded-lg border border-slate-400 bg-white p-3 text-lg text-slate-900"
           />
-          {x.hint && <span className="mt-1 block text-sm font-normal text-slate-600">{x.hint}</span>}
+          {x.hint && <span className="mt-1 block break-words text-sm font-normal text-slate-600">{x.hint}</span>}
         </label>
       ))}
     </div>
   );
 
   const cards = (id: string, options: [string, string][]) => (
-    <div className="mb-4 grid grid-cols-2 gap-3">
+    <div className="mb-4 grid min-w-0 grid-cols-2 gap-3">
       {options.map(([value, label]) => (
         <button
           key={value} type="button" aria-pressed={f[id] === value} onClick={() => set(id, value)}
-          className={"rounded-xl border-2 p-4 text-lg font-semibold text-slate-900 " +
+          className={"w-full min-w-0 rounded-xl border-2 p-4 text-lg font-semibold text-slate-900 " +
             (f[id] === value ? "border-emerald-800 bg-emerald-50" : "border-slate-300 bg-white")}
         >
           {f[id] === value ? "✓ " : ""}{label}
@@ -157,7 +187,9 @@ export default function BodyCheck() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(rows.map((r) => `${r[0]}: ${r[1]} ${r[2]}`).join("\n"));
+      await navigator.clipboard.writeText(
+        (summaryBlock ? summaryBlock + "\n" : "") + rows.map((r) => `${r[0]}: ${r[1]} ${r[2]}`).join("\n"),
+      );
       setMsg("Copied.");
     } catch {
       setMsg("Could not copy. Use Print report.");
@@ -178,6 +210,13 @@ export default function BodyCheck() {
       `}</style>
       <h1 style={{ fontSize: 16, fontWeight: 700 }}>HOMA Healthcare Center: Body Check Report</h1>
       <p>Dr. Muddu Surendra Nehru, MD</p>
+      {summary.total > 0 && (
+        <div style={{ border: "1px solid #999", padding: "6px 8px", margin: "8px 0" }}>
+          <p style={{ margin: 0, fontWeight: 700 }}>{summary.main}</p>
+          {summary.muscle && <p style={{ margin: "4px 0 0" }}>Muscle strength needs attention.</p>}
+          <p style={{ margin: "4px 0 0", fontSize: 10 }}>Screening only; doctor confirmation advised.</p>
+        </div>
+      )}
       <p>Name: ______________________ &nbsp; Date: {mounted ? new Date().toLocaleDateString("en-IN") : ""}</p>
       <p>
         Sex: {f.sex === "m" ? "Man" : f.sex === "f" ? "Woman" : "-"}; Machine: {f.method === "dxa" ? "DEXA" : "BIA"}
@@ -192,20 +231,20 @@ export default function BodyCheck() {
   );
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900">
-      <div className="mx-auto max-w-2xl">
-        <nav className="mb-4 flex flex-wrap gap-4 text-base font-semibold text-emerald-800 underline">
+    <main className="box-border min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 px-4 py-6 text-slate-900">
+      <div className="mx-auto w-full min-w-0 max-w-2xl">
+        <nav className="mb-4 flex min-w-0 flex-wrap gap-4 text-base font-semibold text-emerald-800 underline">
           <Link href="/">Home</Link>
           <Link href="/tools">Back to calculators</Link>
         </nav>
-        <h1 className="text-2xl font-bold text-emerald-900">HOMA Body Check: Measure. Know. Act.</h1>
+        <h1 className="break-words text-2xl font-bold text-emerald-900 sm:text-4xl">HOMA Body Check: Measure. Know. Act.</h1>
         <p className="mt-1 text-slate-700">Free. Nothing is saved. Fill only what you have.</p>
         <p className="mt-4 font-semibold">Step {step + 1} of 4: {STEPS[step]}</p>
         <div className="mt-1 h-2 rounded bg-slate-200">
           <div className="h-2 rounded bg-emerald-700" style={{ width: `${(step + 1) * 25}%` }} />
         </div>
 
-        <section className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+        <section className="mt-4 min-w-0 rounded-xl border border-slate-200 bg-white p-4">
           {step === 0 && (<>{cards("sex", [["m", "Man"], ["f", "Woman"]])}{boxes(ABOUT)}</>)}
           {step === 1 && boxes(TAPE)}
           {step === 2 && (
@@ -220,35 +259,42 @@ export default function BodyCheck() {
             </>
           )}
           {step === 3 && (
-            <div aria-live="polite">
+            <div className="min-w-0" aria-live="polite">
               {rows.length === 0 && <p>No results yet. Go back and fill some boxes.</p>}
+              {summary.total > 0 && (
+                <div className="mb-3 min-w-0 rounded-lg border border-slate-300 bg-slate-50 p-3">
+                  <p className="break-words font-semibold">{summary.main}</p>
+                  {summary.muscle && <p className="mt-1 break-words font-semibold">Muscle strength needs attention.</p>}
+                  <p className="mt-1 break-words text-sm text-slate-600">Screening only; doctor confirmation advised.</p>
+                </div>
+              )}
               {rows.length > 0 && (
-                <p className="mb-3 rounded-lg bg-slate-100 p-3 font-semibold">
+                <p className="mb-3 break-words rounded-lg bg-slate-100 p-3 font-semibold">
                   {attention.length ? "Needs attention: " + attention.map((r) => r[0]).join(", ") : "No value is flagged."}
                 </p>
               )}
-              <ul>
+              <ul className="min-w-0">
                 {rows.map((r) => (
-                  <li key={r[0]} className="border-b border-slate-200 py-2">
-                    <div className="flex justify-between gap-3"><span>{r[0]}</span><b>{r[1]}</b></div>
-                    {r[2] && <div className={"font-semibold " + tone[r[3]]}>{r[2]}</div>}
+                  <li key={r[0]} className="min-w-0 border-b border-slate-200 py-2">
+                    <div className="flex min-w-0 justify-between gap-3"><span className="min-w-0 break-words">{r[0]}</span><b className="shrink-0">{r[1]}</b></div>
+                    {r[2] && <div className={"break-words font-semibold " + tone[r[3]]}>{r[2]}</div>}
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" className={primary} onClick={() => window.print()} disabled={!rows.length}>Print report</button>
-                <a className={secondary} href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                <a className={secondary} href={rows.length ? waHref : WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
                 <button type="button" className={secondary} onClick={copy}>Copy results</button>
                 <button type="button" className={secondary} onClick={() => { setF({ sex: "", method: "bia" }); setStep(0); setMsg(""); }}>Clear all</button>
               </div>
               {msg && <p className="mt-2">{msg}</p>}
-              <p className="mt-4 text-sm text-slate-600">{NOTES}</p>
+              <p className="mt-4 break-words text-sm text-slate-600">{NOTES}</p>
             </div>
           )}
           {bad.length > 0 && <p className="mt-3 font-semibold text-amber-800">Please check the value or unit: {bad.join(", ")}</p>}
         </section>
 
-        <div className="mt-4 flex justify-between">
+        <div className="mt-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:justify-between">
           {step > 0 ? <button type="button" className={secondary} onClick={() => setStep(step - 1)}>Back</button> : <span />}
           {step < 3 && <button type="button" className={primary} onClick={() => setStep(step + 1)}>{step === 2 ? "See results" : "Next"}</button>}
         </div>
