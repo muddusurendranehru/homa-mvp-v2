@@ -17,132 +17,25 @@ import SectionCta from "@/components/SectionCta";
 const WA = "https://wa.me/919963721999";
 
 /* ---------- Free Health Tools ---------- */
-const TOOLS = [
-  {
-    img: "/images/tools/diabetes-home-check.jpg",
-    title: "Free Diabetes Remission Check",
-    sub: "Calculate your HOMA-IR & fasting insulin to find your diabetes sub-type in 30 seconds.",
-    hook: "From your lab report — at home, 30 seconds",
-    btn: "Start Free Check →",
-    href: "/tools/homa-ir-calculator",
-    fg: "#059669",
-  },
-  {
-    img: "/images/books/book-bp-untold-truth.webp",
-    title: "Check Hidden BP Risk",
-    sub: "High BP is silent. Find out if your blood pressure is damaging your heart and kidneys — without a hospital visit.",
-    hook: "BP: The Untold Truth — doctor-written guide",
-    btn: "Check BP Risk →",
-    href: "/books",
-    fg: "#1e40af",
-  },
-  {
-    img: "/images/tools/prediabetes-waist.jpg",
-    title: "Catch Prediabetes Early From Home",
-    sub: "Catch early warning signs without a blood test. Using just a measuring tape, check if your belly fat puts you at risk.",
-    hook: "Waist check — no hospital visit",
-    btn: "Check Prediabetes →",
-    href: "/tools/waist-circumference",
-    fg: "#ea580c",
-  },
-  {
-    img: "/images/tools/heart-risk-check.jpg",
-    title: "Heart Attack Risk Snapshot",
-    sub: "Enter your last lipid profile to calculate your TyG index and see your heart risk.",
-    hook: "Fasting labs you already have — check from home",
-    btn: "Assess Heart Risk →",
-    href: "/tools/tyg-index-calculator",
-    fg: "#7c3aed",
-  },
-  {
-    img: "/images/tools/heart-attack-risk.jpg",
-    title: "Organ Age & Metabolic Quiz",
-    sub: "Answer a few quick questions about your lifestyle to discover your biological organ age and hidden risks.",
-    hook: "Scrolls to the organ-age check on this page",
-    btn: "Take the Quiz →",
-    href: "#organ-age",
-    fg: "#dc2626",
-  },
-  {
-    img: "/images/home-sections/diet-tracker-subtyped-plan.webp",
-    title: "Join the 90-Day Bingo Tracker",
-    sub: "Earn HOMA Coins, protect your target organs, and work toward metabolic remission.",
-    hook: "Daily habits · HOMA Coins · organ targets",
-    btn: "Start Tracking Now →",
-    href: "/tracker",
-    fg: "#059669",
-    bingo: true,
-  },
-];
-
-/** Waist-check photo strip — append filenames under home-sections/ */
-const WAIST_CHECK_PHOTOS = [
-  '/images/home-sections/waist-1.webp',
-  '/images/home-sections/waist-2.webp',
-  '/images/home-sections/waist-3.webp',
-  '/images/home-sections/waist-4.webp',
-  '/images/home-sections/waist-5.webp',
-] as const;
-
-const WAIST_PHOTO_ALT = 'Waist circumference measured with a tape (identity blurred)';
-
 export function FreeHealthTools() {
   return (
     <section id="free-tools" className="hs-sec hs-white" aria-labelledby="free-tools-title">
       <div className="hs-wrap">
+        <div className="hs-eyebrow">FREE 90-DAY TRACKER</div>
         <h2 id="free-tools-title" className="hs-h2">
-          More Free Health Checks & Trackers
+          Track for Free. Earn HOMA Coins.
         </h2>
         <p className="hs-sub">
-          Quick free checks and the 90-day tracker. Fill only what you know.
+          Tick your daily habits: exercise, water and sleep. Each tick earns HOMA Coins. Get 50 welcome coins when you sign in. Redeem coins at HOMA Labs.
         </p>
-        <div className="hs-tools">
-          {TOOLS.map((t) => (
-            <a
-              key={t.title}
-              href={t.href}
-              className={`hs-tool${'bingo' in t && t.bingo ? ' hs-tool-bingo' : ''}`}
-            >
-              <span className="hs-tool-thumb" aria-hidden="true">
-                <img src={t.img} alt="" width={120} height={90} loading="lazy" decoding="async" />
-                {'bingo' in t && t.bingo ? (
-                  <span className="hs-tool-badge hs-tool-badge-bingo">BINGO</span>
-                ) : (
-                  <>
-                    <span className="hs-tool-badge">FREE</span>
-                    <span className="hs-tool-time">~30 sec</span>
-                  </>
-                )}
-              </span>
-              <span className="hs-tool-t">{t.title}</span>
-              <span className="hs-tool-s">{t.sub}</span>
-              <span className="hs-tool-hook">{t.hook}</span>
-              <span className="hs-tool-go" style={{ color: t.fg }}>
-                {t.btn}
-              </span>
-            </a>
-          ))}
+        <div className="hs-learn">
+          <Link href="/tracker" className="hs-btn hs-btn-primary">
+            Start Free 90-Day Tracker →
+          </Link>
         </div>
-        <div className="hs-waist-strip-wrap">
-          <p className="hs-waist-slogan">Look early. Look where. Look at your waist.</p>
-          <p className="hs-waist-deck">
-            Waist circumference (WC) — the simplest early sign of metabolic risk. 30 seconds with a tape.
-          </p>
-          <div className="hs-waist-strip" role="group" aria-label="Waist check">
-            {WAIST_CHECK_PHOTOS.map((src) => (
-              <div key={src} className="hs-waist-card">
-                <Image
-                  src={src}
-                  alt={WAIST_PHOTO_ALT}
-                  width={160}
-                  height={213}
-                  className="hs-waist-card-img"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        <p className="hs-micro" style={{ textAlign: "center" }}>
+          Screening education only. Not a diagnosis or prescription.
+        </p>
         <div className="hs-tools-cta">
           <a
             className="hs-btn hs-btn-primary"
