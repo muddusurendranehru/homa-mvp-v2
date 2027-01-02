@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 type Row = [string, string, string, string];
-type Field = { id: string; label: string; hint?: string };
+type Field = { id: string; label: string; hint?: string; placeholder?: string };
 
 function calc(v: any): Row[] {
  const r: Row[] = [];
@@ -55,9 +55,9 @@ const RANGE: Record<string, [number, number]> = {
 };
 
 const ABOUT: Field[] = [
-  { id: "age", label: "Age (years)" },
-  { id: "ht", label: "Height (cm)" },
-  { id: "wt", label: "Weight (kg)" },
+  { id: "age", label: "Age (years)", placeholder: "e.g. 45" },
+  { id: "ht", label: "Height (cm)", placeholder: "e.g. 155" },
+  { id: "wt", label: "Weight (kg)", placeholder: "e.g. 65" },
 ];
 const TAPE: Field[] = [
   { id: "waist", label: "Waist (cm)", hint: "High: men over 90, women over 80" },
@@ -161,7 +161,7 @@ export default function BodyCheck() {
         <label key={x.id} className="block min-w-0 text-base font-medium text-slate-900">
           {x.label}
           <input
-            type="number" inputMode="decimal" autoComplete="off" value={f[x.id] || ""}
+            type="number" inputMode="decimal" autoComplete="off" value={f[x.id] || ""} placeholder={x.placeholder}
             onChange={(e) => set(x.id, e.target.value)}
             className="mt-1 w-full min-w-0 rounded-lg border border-slate-400 bg-white p-3 text-lg text-slate-900"
           />
@@ -245,7 +245,21 @@ export default function BodyCheck() {
         </div>
 
         <section className="mt-4 min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-          {step === 0 && (<>{cards("sex", [["m", "Man"], ["f", "Woman"]])}{boxes(ABOUT)}</>)}
+          {step === 0 && (
+            <>
+              {cards("sex", [["m", "Man"], ["f", "Woman"]])}
+              {boxes(ABOUT)}
+              <p className="mt-3 text-sm text-slate-500">Blood tests are optional. Fill only what you know.</p>
+              <a
+                href="https://wa.me/919963721999?text=I%20need%20help%20with%20HOMA%20Body%20Check"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm text-slate-600 underline"
+              >
+                Need help? WhatsApp <span className="whitespace-nowrap">099637 21999</span>
+              </a>
+            </>
+          )}
           {step === 1 && boxes(TAPE)}
           {step === 2 && (
             <>

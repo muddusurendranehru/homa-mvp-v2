@@ -52,7 +52,7 @@ export default function CheckPage() {
           rel="noopener noreferrer"
           className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-green-600 px-4 text-center text-sm font-bold text-green-700"
         >
-          WhatsApp Doctor Team: 099637 21999
+          WhatsApp Doctor Team: <span className="whitespace-nowrap">099637 21999</span>
         </a>
 
         <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center text-sm">
