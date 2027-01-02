@@ -318,10 +318,16 @@ export default function RootLayout({
                   className="h-8 w-8 shrink-0 rounded-full"
                 />
                 <span className="min-w-0 leading-tight md:min-w-fit">
-                  <span className="block truncate text-[12.5px] font-extrabold tracking-tight text-[#1e3a8a] sm:text-[14px] md:overflow-visible md:whitespace-normal">
+                  <span className="block text-sm font-bold leading-tight text-[#1e3a8a] sm:hidden">
+                    HOMA Healthcare
+                  </span>
+                  <span className="hidden text-[14px] font-extrabold tracking-tight text-[#1e3a8a] sm:block">
                     HOMA Healthcare Center
                   </span>
-                  <span className="block truncate text-[10.5px] font-medium text-slate-500 sm:text-xs md:overflow-visible md:whitespace-normal">
+                  <span className="block text-xs leading-tight font-medium text-slate-500 sm:hidden">
+                    Dr. M. Surendra Nehru, MD
+                  </span>
+                  <span className="hidden text-xs font-medium text-slate-500 sm:block">
                     Dr. Muddu Surendra Nehru MD
                   </span>
                 </span>

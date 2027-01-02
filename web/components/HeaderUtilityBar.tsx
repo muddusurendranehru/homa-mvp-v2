@@ -47,10 +47,10 @@ export default function HeaderUtilityBar() {
 
   return (
     <nav
-      className="border-b border-teal-200/60 bg-gradient-to-r from-teal-50/95 via-emerald-50/90 to-cyan-50/95 backdrop-blur-sm"
+      className="border-b border-teal-200/60 bg-gradient-to-r from-teal-50/95 via-emerald-50/90 to-cyan-50/95 backdrop-blur-sm max-sm:overflow-x-hidden"
       aria-label="Quick patient resources"
     >
-      <div className="mx-auto flex min-h-[44px] max-w-[1080px] items-center px-3 sm:px-4">
+      <div className="mx-auto flex min-h-[44px] max-w-[1080px] items-center px-3 sm:px-4 max-sm:overflow-x-hidden">
         {/* md+: label fixed — does not scroll with pills */}
         <div className="hidden shrink-0 items-center gap-2 pr-3 md:flex">
           <span className="whitespace-nowrap text-[12px] font-extrabold tracking-tight text-teal-950">
@@ -60,7 +60,7 @@ export default function HeaderUtilityBar() {
         </div>
 
         <div className="utility-bar-scroll relative min-w-0 flex-1">
-          <div className="flex h-full flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex h-full flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:snap-x max-sm:snap-mandatory max-sm:pl-2 max-sm:pr-2">
             {/* sm–md: short label scrolls with pills; hidden below sm */}
             <span className="hidden shrink-0 whitespace-nowrap text-[12px] font-extrabold text-teal-950 sm:inline md:hidden">
               Quick links
@@ -77,7 +77,7 @@ export default function HeaderUtilityBar() {
                   key={item.href}
                   href={item.href}
                   prefetch={true}
-                  className={`${PILL_BASE} ${pillClass(item, active)}`}
+                  className={`${PILL_BASE} ${pillClass(item, active)} max-sm:snap-start`}
                 >
                   <span aria-hidden="true">{item.icon}</span>
                   {item.label}
@@ -85,9 +85,13 @@ export default function HeaderUtilityBar() {
               );
             })}
           </div>
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-8 bg-gradient-to-r from-transparent to-emerald-50 max-sm:block"
+            aria-hidden="true"
+          />
         </div>
 
-        <div className="ml-1.5 shrink-0">
+        <div className="ml-1.5 shrink-0 max-sm:ml-2 max-sm:bg-emerald-50 max-sm:border-l max-sm:border-slate-200 max-sm:pl-2">
           <Link
             href={EMERGENCY_LINK.href}
             prefetch={true}
