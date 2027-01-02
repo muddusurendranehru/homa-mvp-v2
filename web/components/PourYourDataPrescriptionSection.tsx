@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const SRC_STORAGE = "homa_attribution_src";
@@ -75,12 +76,12 @@ export default function PourYourDataPrescriptionSection() {
         </p>
         <p style={{ fontSize: "17px", color: "#333", margin: "0 auto 28px", lineHeight: 1.6, maxWidth: "720px" }}>
           Submit your lab reports and anthropometric data. Our Professor of Medicine, assisted by our proprietary AI
-          Analyzer, builds your precision 2-Pillar remission plan.
+          Analyzer, builds your two-part remission plan: lifestyle plus medicine.
         </p>
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
             gap: "16px",
             marginBottom: "20px",
             textAlign: "left",
@@ -107,11 +108,43 @@ export default function PourYourDataPrescriptionSection() {
                 margin: "0 0 8px",
               }}
             >
-              Pillar 1: Lifestyle Engineering
+              Lifestyle: Food, Walk, Sleep
             </h3>
-            <p style={{ fontSize: "15px", color: "#134e4a", margin: 0, lineHeight: 1.55 }}>
+            <p style={{ fontSize: "15px", color: "#134e4a", margin: "0 0 12px", lineHeight: 1.55 }}>
               Habit tracker, precision AI diet, exercise protocols, and sleep optimization.
             </p>
+            <Link
+              href="/tracker"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                color: "#065f46",
+                fontWeight: 700,
+                fontSize: "14px",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              Start Free 90-Day Tracker →
+            </Link>
+            <a
+              href="https://healthmetrics30daymeals.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                color: "#065f46",
+                fontWeight: 700,
+                fontSize: "14px",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              30-Day Meal Plan App →
+            </a>
           </div>
           <div
             style={{
@@ -134,68 +167,164 @@ export default function PourYourDataPrescriptionSection() {
                 margin: "0 0 8px",
               }}
             >
-              Pillar 2: Clinical Medicine
+              Medicine: Doctor-Led Treatment
             </h3>
-            <p style={{ fontSize: "15px", color: "#3730a3", margin: 0, lineHeight: 1.55 }}>
-              Doctor-guided medication protocols (tablets, injections) and referral for surgical care if required.
+            <p style={{ fontSize: "15px", color: "#3730a3", margin: "0 0 12px", lineHeight: 1.55 }}>
+              Doctor-led treatment plan: tablets or injections where needed, plus surgical referral if required.
             </p>
+            <Link
+              href="/about"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                color: "#312e81",
+                fontWeight: 700,
+                fontSize: "14px",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              Know Your Doctor →
+            </Link>
           </div>
         </div>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
             gap: "14px",
-            marginBottom: "28px",
+            marginBottom: "16px",
             textAlign: "left",
           }}
         >
-          <a
-            href={blueHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <div
             style={{
               display: "block",
               border: "2px solid #2563eb",
               borderRadius: "14px",
               padding: "18px 16px",
               background: "#fff",
-              textDecoration: "none",
               color: "#1d4ed8",
               boxShadow: "0 4px 12px rgba(37, 99, 235, 0.08)",
+              maxWidth: "100%",
+              boxSizing: "border-box",
             }}
           >
             <div style={{ fontSize: "16px", fontWeight: 800, marginBottom: "8px", color: "#1e40af" }}>
-              🤔 Uncontrolled Diabetes, BP, or Heart Disease?
+              ❤️ Uncontrolled Diabetes, BP, or Heart Disease?
             </div>
-            <p style={{ fontSize: "14px", margin: 0, lineHeight: 1.5, color: "#1d4ed8" }}>
+            <p style={{ fontSize: "14px", margin: "0 0 12px", lineHeight: 1.5, color: "#1d4ed8" }}>
               Unhappy with your current management? Get a specialist Second Opinion.
             </p>
-          </a>
-          <a
-            href={purpleHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            <Link
+              href="/tools"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "44px",
+                padding: "10px 14px",
+                borderRadius: "10px",
+                background: "#2563eb",
+                color: "#fff",
+                fontWeight: 700,
+                fontSize: "14px",
+                textDecoration: "none",
+                width: "100%",
+                boxSizing: "border-box",
+              }}
+            >
+              Check with Free Calculators →
+            </Link>
+            <a
+              href={blueHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                marginTop: "8px",
+                color: "#1d4ed8",
+                fontWeight: 600,
+                fontSize: "13px",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              Talk to Doctor on WhatsApp: 099637 21999
+            </a>
+          </div>
+          <div
             style={{
               display: "block",
               border: "2px solid #9333ea",
               borderRadius: "14px",
               padding: "18px 16px",
               background: "#fff",
-              textDecoration: "none",
               color: "#7e22ce",
               boxShadow: "0 4px 12px rgba(147, 51, 234, 0.08)",
+              maxWidth: "100%",
+              boxSizing: "border-box",
             }}
           >
             <div style={{ fontSize: "16px", fontWeight: 800, marginBottom: "8px", color: "#6b21a8" }}>
-              🩺 Doubt about Surgery, Stent, or PTCA?
+              🩺 Doubt about Surgery, Stent, or Angioplasty (PTCA)?
             </div>
-            <p style={{ fontSize: "14px", margin: 0, lineHeight: 1.5, color: "#7e22ce" }}>
+            <p style={{ fontSize: "14px", margin: "0 0 12px", lineHeight: 1.5, color: "#7e22ce" }}>
               Not sure if you really need that procedure? Talk to our Professor of Medicine first.
             </p>
-          </a>
+            <a
+              href="https://ai-ocr-lab-reports.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "44px",
+                padding: "10px 14px",
+                borderRadius: "10px",
+                background: "#9333ea",
+                color: "#fff",
+                fontWeight: 700,
+                fontSize: "14px",
+                textDecoration: "none",
+                width: "100%",
+                boxSizing: "border-box",
+                textAlign: "center",
+              }}
+            >
+              Upload Your Reports for a Second Opinion →
+            </a>
+            <p style={{ fontSize: "12px", margin: "8px 0 0", lineHeight: 1.45, color: "#6b21a8" }}>
+              Your reports are reviewed by the doctor before any advice.
+            </p>
+            <a
+              href={purpleHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                marginTop: "4px",
+                color: "#7e22ce",
+                fontWeight: 600,
+                fontSize: "13px",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              WhatsApp Second Opinion: 099637 21999
+            </a>
+          </div>
         </div>
+        <p style={{ fontSize: "12px", color: "#64748b", margin: "0 0 20px", lineHeight: 1.5 }}>
+          Screening and second-opinion support only. Not a diagnosis or prescription. Medicines and treatment only by a qualified doctor after consultation.
+        </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center", marginBottom: "20px" }}>
           <a
