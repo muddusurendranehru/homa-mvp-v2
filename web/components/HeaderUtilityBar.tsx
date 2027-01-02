@@ -9,18 +9,19 @@ type UtilityLink = { href: string; label: string; icon: string; urgent?: boolean
 const COMMUNITIES_HREF = '/communities';
 
 const UTILITY_LINKS: UtilityLink[] = [
-  { href: '/pay', label: 'Pay', icon: '💳' },
   { href: '/labs', label: 'Labs', icon: '🧪' },
   { href: '/pharmacy', label: 'Pharmacy', icon: '💊' },
   { href: '/diet', label: 'Diet Plan', icon: '🥗' },
   { href: '/organic', label: 'Organic', icon: '🌿' },
   { href: '/lifestyle', label: 'Lifestyle', icon: '🏃' },
   { href: COMMUNITIES_HREF, label: 'Communities', icon: '🤝' },
-  { href: '/emergency', label: 'Emergency', icon: '🚨', urgent: true },
+  { href: '/pay', label: 'Pay', icon: '💳' },
 ];
 
+const EMERGENCY_LINK: UtilityLink = { href: '/emergency', label: 'Emergency', icon: '🚨', urgent: true };
+
 const PILL_BASE =
-  'inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] font-semibold no-underline transition-colors';
+  'inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] font-semibold no-underline transition-colors';
 
 function isActive(pathname: string, href: string) {
   if (href.startsWith('/#')) return false;
@@ -28,7 +29,6 @@ function isActive(pathname: string, href: string) {
 }
 
 function pillClass(item: UtilityLink, active: boolean) {
-  if (item.href === '/pay') return 'border-amber-500 bg-amber-400 text-slate-900 hover:bg-amber-500';
   if (item.urgent) {
     return active
       ? 'border-red-500 bg-red-100 text-red-900'
@@ -50,11 +50,11 @@ export default function HeaderUtilityBar() {
       className="border-b border-teal-200/60 bg-gradient-to-r from-teal-50/95 via-emerald-50/90 to-cyan-50/95 backdrop-blur-sm"
       aria-label="Quick patient resources"
     >
-      <div className="mx-auto flex min-h-10 max-w-[1080px] items-stretch px-3 sm:px-4 md:items-center">
+      <div className="mx-auto flex min-h-[44px] max-w-[1080px] items-center px-3 sm:px-4">
         {/* md+: label fixed — does not scroll with pills */}
         <div className="hidden shrink-0 items-center gap-2 pr-3 md:flex">
           <span className="whitespace-nowrap text-[12px] font-extrabold tracking-tight text-teal-950">
-            Your Complete Health Ecosystem:
+            Quick links
           </span>
           <span className="h-6 w-px shrink-0 bg-teal-300/90" aria-hidden="true" />
         </div>
@@ -63,7 +63,7 @@ export default function HeaderUtilityBar() {
           <div className="flex h-full flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {/* sm–md: short label scrolls with pills; hidden below sm */}
             <span className="hidden shrink-0 whitespace-nowrap text-[12px] font-extrabold text-teal-950 sm:inline md:hidden">
-              🌱 Ecosystem
+              Quick links
             </span>
             <span
               className="hidden h-6 w-px shrink-0 bg-teal-300/90 sm:inline md:hidden"
@@ -85,10 +85,17 @@ export default function HeaderUtilityBar() {
               );
             })}
           </div>
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-emerald-50 via-emerald-50/80 to-transparent md:w-10"
-            aria-hidden="true"
-          />
+        </div>
+
+        <div className="ml-1.5 shrink-0">
+          <Link
+            href={EMERGENCY_LINK.href}
+            prefetch={true}
+            className={`${PILL_BASE} ${pillClass(EMERGENCY_LINK, isActive(pathname, EMERGENCY_LINK.href))}`}
+          >
+            <span aria-hidden="true">{EMERGENCY_LINK.icon}</span>
+            {EMERGENCY_LINK.label}
+          </Link>
         </div>
       </div>
     </nav>
