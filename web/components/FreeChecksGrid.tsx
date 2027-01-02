@@ -29,14 +29,15 @@ export default function FreeChecksGrid() {
             </div>
           ))}
         </div>
-        <div className="mt-8 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 text-left">
-          <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2">HOMA Body Check</p>
-          <h3 className="text-2xl font-extrabold text-slate-900 mb-3">Get Your Personal Health Snapshot (Free)</h3>
-          <p className="text-gray-600 mb-6">Enter age, height, weight and only the measurements you have. Free. Nothing is saved. Takes 3–5 minutes and gives you your personal risk snapshot.</p>
-          <Link href="/tools/body-check" className="inline-block bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 text-center">Open Free Body Check →</Link>
+        <div className="mt-8 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 text-left max-w-full">
+          <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2 break-words">HOMA BODY CHECK • FREE SCREENING</p>
+          <h3 className="text-2xl font-extrabold text-slate-900 mb-3 break-words">Get Your Personal Screening Summary (Free)</h3>
+          <p className="text-gray-600 mb-6 break-words">Fill only what you have — age, height, weight, waist tape, BIA or DEXA values, strength check, and blood tests. Free. Nothing is saved. Takes a few minutes and gives a screening summary you can print or share for your doctor visit.</p>
+          <Link href="/tools/body-check" className="inline-block max-w-full bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 text-center break-words">Open Free Body Check →</Link>
+          <p className="text-xs text-gray-500 mt-4 break-words">Private by default. Works on a waiting-room tablet or mobile. Nothing is stored on our servers. You print or share your own report.</p>
+          <p className="text-xs text-gray-500 mt-2 break-words">Screening education only. Not a diagnosis or prescription. A qualified doctor must interpret results.</p>
         </div>
         <p className="text-xs sm:text-sm font-semibold text-slate-700 text-center mt-8 px-2 max-w-full break-words whitespace-normal">NHA Approved • HFR ID IN3610012996</p>
-        <p className="text-sm text-gray-500 text-center mt-2">🔒 Your data is private. Designed by a doctor.</p>
       </div>
     </section>
   );
