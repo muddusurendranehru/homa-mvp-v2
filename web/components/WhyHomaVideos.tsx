@@ -420,4 +420,19 @@ const WH_CSS = `
 .wh-photo-img{width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 8px 20px -10px rgba(15,23,42,.15)}
 .wh-photo-figcap{margin-top:8px;font-size:12px;line-height:1.45;color:#64748b;text-align:center}
 .wh-photo-cap{flex:1 1 100%;margin:8px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#64748b}
+
+@media (max-width:639px){
+  .wh-sec,.wh-wrap,.wh-carousel{max-width:100%;overflow-x:hidden}
+  .wh-carousel{flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px}
+  .wh-track{
+    order:1;flex:1 1 100%;width:100%;max-width:100%;
+    padding:4px 0 12px;
+    scroll-padding-inline:max(12px,calc((100% - min(86vw,340px)) / 2));
+    padding-inline:max(12px,calc((100% - min(86vw,340px)) / 2))
+  }
+  .wh-slide{flex:0 0 min(86vw,340px);width:min(86vw,340px);max-width:340px}
+  .wh-arrow--prev{order:2}
+  .wh-arrow--next{order:3}
+  .wh-card,.wh-title,.wh-sub,.wh-cta{max-width:100%;overflow-wrap:break-word;word-break:break-word}
+}
 `;
