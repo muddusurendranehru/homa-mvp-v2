@@ -29,24 +29,41 @@ export function FreeHealthTools() {
           Tick your daily habits: exercise, water and sleep. Each tick earns HOMA Coins. Get 50 welcome coins when you sign in. Redeem coins at HOMA Labs.
         </p>
         <div className="hs-learn">
-          <Link href="/tracker" className="hs-btn hs-btn-primary">
+          <Link href="/tracker" className="hs-btn hs-btn-primary" style={{ maxWidth: "100%", boxSizing: "border-box" }}>
             Start Free 90-Day Tracker →
           </Link>
         </div>
         <p className="hs-micro" style={{ textAlign: "center" }}>
           Screening education only. Not a diagnosis or prescription.
         </p>
-        <div className="hs-tools-cta">
+        <div
+          className="hs-tools-cta"
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            flexDirection: "column",
+            width: "100%",
+            maxWidth: "100%",
+            paddingLeft: 8,
+            paddingRight: 8,
+            boxSizing: "border-box",
+            textAlign: "center",
+          }}
+        >
           <a
             className="hs-btn hs-btn-primary"
             href="https://wa.me/919963721999?text=I%27m%20interested%20in%20the%20free%20diabetes%20and%20heart%20risk%20checks%20from%20home"
             target="_blank"
             rel="noopener noreferrer"
+            style={{ maxWidth: "100%", boxSizing: "border-box" }}
           >
             I&apos;m interested {'→'}
           </a>
-          <span className="hs-tools-cta-note">WhatsApp us — we guide the next step</span>
+          <span className="hs-tools-cta-note" style={{ maxWidth: "100%", textAlign: "center" }}>
+            WhatsApp us — we guide the next step
+          </span>
         </div>
+        <div style={{ width: "100%", maxWidth: "100%", paddingLeft: 4, paddingRight: 4, boxSizing: "border-box" }}>
         <SectionCta
           knowMoreHref="/tools"
           primaryConsult
@@ -55,6 +72,7 @@ export function FreeHealthTools() {
             coverSrc: "/images/books/book-kidneys-not-silent.webp",
           }}
         />
+        </div>
       </div>
     </section>
   );

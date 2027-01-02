@@ -14,7 +14,7 @@ export default function FreeChecksGrid() {
         <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-3">FREE ONLINE CHECKS • ABOUT 30 SECONDS EACH</p>
         <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Silent Heart & Sugar Risk Multiplies</h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-6">In India, many first heart attacks happen without warning. Check your hidden risk in 30 seconds — 100% free. No sign-up required.</p>
-        <img src="/images/risk-factors-multiply.webp" alt="Risk factors multiply, not add: hypertension, diabetes and combined risk factors raise heart risk" width="1600" height="900" loading="lazy" className="mx-auto mb-3 w-full max-w-4xl h-auto rounded-2xl border border-gray-200" />
+        <img src="/images/risk-factors-multiply.webp" alt="Risk factors multiply, not add: hypertension, diabetes and combined risk factors raise heart risk" width="1600" height="900" loading="lazy" className="mx-auto mb-3 w-full max-w-full h-auto rounded-2xl border border-gray-200" />
         <p className="text-xs text-gray-500 mb-10">Screening education only. Not a diagnosis or prescription.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           {CHECKS.map((c) => (
@@ -35,7 +35,7 @@ export default function FreeChecksGrid() {
           <p className="text-gray-600 mb-6">Enter age, height, weight and only the measurements you have. Free. Nothing is saved. Takes 3–5 minutes and gives you your personal risk snapshot.</p>
           <Link href="/tools/body-check" className="inline-block bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 text-center">Open Free Body Check →</Link>
         </div>
-        <p className="text-sm font-semibold text-slate-700 text-center mt-8">NHA Approved • HFR ID IN3610012996</p>
+        <p className="text-xs sm:text-sm font-semibold text-slate-700 text-center mt-8 px-2 max-w-full break-words whitespace-normal">NHA Approved • HFR ID IN3610012996</p>
         <p className="text-sm text-gray-500 text-center mt-2">🔒 Your data is private. Designed by a doctor.</p>
       </div>
     </section>
