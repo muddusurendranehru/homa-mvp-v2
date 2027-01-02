@@ -1,17 +1,22 @@
+import Link from "next/link";
+
 const CHECKS = [
-  { title: "HOMA-IR Calculator", desc: "Check your insulin resistance.", href: "/tools/homa-ir-calculator", icon: "M12 14l3-3M4 18a8 8 0 1116 0" },
-  { title: "TyG Index", desc: "Check your diabetes risk from a routine lipid and sugar test.", href: "/tools/tyg-index-calculator", icon: "M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" },
-  { title: "Waist-to-Height Ratio", desc: "Check your belly-fat risk for the heart.", href: "/tools/whtr-calculator", icon: "M3 12h4l3-8 4 16 3-8h4" },
+  { title: "Check Your Belly Fat", desc: "Waist-to-height ratio from a tape measure. A simple belly-fat screen for the heart.", href: "/tools/whtr-calculator", btn: "Calculate Now →", icon: "M3 12h4l3-8 4 16 3-8h4" },
+  { title: "Check Your Sugar Risk (HOMA-IR)", desc: "Insulin resistance from fasting blood sugar and fasting insulin.", href: "/tools/homa-ir-calculator", btn: "Calculate Now →", icon: "M12 14l3-3M4 18a8 8 0 1116 0" },
+  { title: "Understand Your Blood Pressure", desc: "Read how blood pressure relates to heart, kidney and metabolic risk. This is a guide, not a calculator.", href: "/conditions/hypertension", btn: "Read About BP →", icon: "M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" },
+  { title: "Check Your Sugar & Fat Risk (TyG)", desc: "From fasting triglycerides and fasting glucose. Widely used in Asian research as a simple, low-cost insulin-resistance marker. HOMA research cut-off: 8.82.", href: "/tools/tyg-index-calculator", btn: "Check TyG →", icon: "M22 12h-4l-3 9L9 3l-3 9H2" },
 ];
 
 export default function FreeChecksGrid() {
   return (
     <section className="bg-slate-50 py-16 md:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto text-center">
-        <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-3">Free online checks • About 30 seconds each</p>
-        <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Check Your Metabolic Risk in 30 Seconds (Free)</h2>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-12">Skip the hospital wait. Get your doctor-designed metabolic score in just 30 seconds. 100% free. No sign-up required to see your results.</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-3">FREE ONLINE CHECKS • ABOUT 30 SECONDS EACH</p>
+        <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Silent Heart & Sugar Risk Multiplies</h2>
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-6">In India, many first heart attacks happen without warning. Check your hidden risk in 30 seconds — 100% free. No sign-up required.</p>
+        <img src="/images/risk-factors-multiply.webp" alt="Risk factors multiply, not add: hypertension, diabetes and combined risk factors raise heart risk" width="1600" height="900" loading="lazy" className="mx-auto mb-3 w-full max-w-4xl h-auto rounded-2xl border border-gray-200" />
+        <p className="text-xs text-gray-500 mb-10">Screening education only. Not a diagnosis or prescription.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           {CHECKS.map((c) => (
             <div key={c.href} className="relative bg-white rounded-2xl border border-gray-200 p-6 flex flex-col hover:shadow-xl transition-shadow duration-300">
               <span className="absolute top-4 right-4 bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full">FREE</span>
@@ -20,11 +25,18 @@ export default function FreeChecksGrid() {
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">{c.title}</h3>
               <p className="text-gray-600 flex-1">{c.desc}</p>
-              <a href={c.href} className="block bg-teal-600 text-white font-semibold py-3 rounded-lg mt-6 hover:bg-teal-700 text-center">Calculate Now →</a>
+              <a href={c.href} className="block bg-teal-600 text-white font-semibold py-3 rounded-lg mt-6 hover:bg-teal-700 text-center">{c.btn}</a>
             </div>
           ))}
         </div>
-        <p className="text-sm text-gray-500 text-center mt-8">🔒 Your data is private. Designed by a doctor.</p>
+        <div className="mt-8 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 text-left">
+          <p className="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2">HOMA Body Check</p>
+          <h3 className="text-2xl font-extrabold text-slate-900 mb-3">Get Your Personal Health Snapshot (Free)</h3>
+          <p className="text-gray-600 mb-6">Enter age, height, weight and only the measurements you have. Free. Nothing is saved. Takes 3–5 minutes and gives you your personal risk snapshot.</p>
+          <Link href="/tools/body-check" className="inline-block bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 text-center">Open Free Body Check →</Link>
+        </div>
+        <p className="text-sm font-semibold text-slate-700 text-center mt-8">NHA Approved • HFR ID IN3610012996</p>
+        <p className="text-sm text-gray-500 text-center mt-2">🔒 Your data is private. Designed by a doctor.</p>
       </div>
     </section>
   );

@@ -90,12 +90,11 @@ export function FreeHealthTools() {
   return (
     <section id="free-tools" className="hs-sec hs-white" aria-labelledby="free-tools-title">
       <div className="hs-wrap">
-        <div className="hs-eyebrow">FREE ONLINE CHECKS · ABOUT 30 SECONDS EACH</div>
         <h2 id="free-tools-title" className="hs-h2">
-          Check Your Metabolic Risk in 30 Seconds (Free)
+          More Free Health Checks & Trackers
         </h2>
         <p className="hs-sub">
-          No hospital wait. Check your risk for diabetes, prediabetes and heart disease using our doctor-designed calculators, including the HOMA-IR calculator.
+          Quick free checks and the 90-day tracker. Fill only what you know.
         </p>
         <div className="hs-tools">
           {TOOLS.map((t) => (
