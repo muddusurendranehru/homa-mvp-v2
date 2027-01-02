@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import SectionCta from "@/components/SectionCta";
 
 const OLD_BULLETS = [
@@ -84,6 +85,21 @@ export default function OldVsNewModel() {
                       loading="lazy"
                     />
                     <figcaption className="ovn-real-cap">{ex.caption}</figcaption>
+                    {ex.src === "/images/home-sections/diet-day5-meal-plan.webp" ? (
+                      <div className="ovn-sample-links">
+                        <a
+                          href="/HOMA_Day1_Sample.pdf"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ovn-sample-btn"
+                        >
+                          Download Free 1-Day Sample Diet (PDF)
+                        </a>
+                        <Link href="/diet-plan" className="ovn-sample-link">
+                          See the 30-day plan preview →
+                        </Link>
+                      </div>
+                    ) : null}
                   </figure>
                 ))}
               </div>
@@ -168,6 +184,19 @@ const OVN_CSS = `
   border:1px solid #e2e8f0;box-shadow:0 6px 14px rgba(15,23,42,.08)
 }
 .ovn-real-cap{margin-top:8px;font-size:12px;line-height:1.45;color:#475569}
+.ovn-sample-links{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;width:100%;max-width:100%}
+.ovn-sample-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 14px;border-radius:12px;background:#0d9488;color:#fff;font-weight:700;
+  font-size:13px;line-height:1.35;text-align:center;text-decoration:none;
+  max-width:100%;box-sizing:border-box;overflow-wrap:break-word
+}
+.ovn-sample-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 10px;color:#1e3a8a;font-weight:700;font-size:14px;line-height:1.35;
+  text-align:center;text-decoration:underline;text-underline-offset:3px;
+  max-width:100%;box-sizing:border-box;overflow-wrap:break-word
+}
 .ovn-strip{
   margin:28px 0 0;padding:16px 20px;text-align:center;font-weight:800;font-size:clamp(15px,2.5vw,18px);
   color:#fff;border-radius:14px;
