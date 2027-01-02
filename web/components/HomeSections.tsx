@@ -159,8 +159,29 @@ const STEPS: Step[] = [
   },
 ];
 
-const WA_INTERESTED =
-  "https://wa.me/919963721999?text=I%20AM%20INTERESTED%20IN%20HOMA";
+const HOME_STEPS: { num: string; title: string; desc: string }[] = [
+  {
+    num: "1",
+    title: "Understand Your Body",
+    desc: "Free quick checks or HOMA Body Check give you a screening summary.",
+  },
+  {
+    num: "2",
+    title: "Find the Root Cause",
+    desc: "Your doctor reviews your labs and finds your metabolic subtype (32 subtypes, Indian cutoffs).",
+  },
+  {
+    num: "3",
+    title: "Doctor-Designed Plan",
+    desc: "Personal diet plan and tracker from Dr. Muddu Surendra Nehru, MD (30+ years).",
+  },
+  {
+    num: "4",
+    title: "Follow-up & HOMA Coins",
+    desc: "Tick daily habits, earn HOMA Coins, redeem at HOMA Labs, and review progress with your doctor.",
+  },
+];
+
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="hs-sec hs-slate" aria-labelledby="how-title">
@@ -170,26 +191,11 @@ export function HowItWorks() {
           Your Journey: From Lab to Life (Step-by-Step)
         </h2>
         <p className="hs-sub">
-          1. Free risk check → 2. Deep lab phenotyping → 3. Diet plan &amp; tracker access → 4. Daily follow-up.
+          1. Free check → 2. Root cause → 3. Doctor&apos;s plan → 4. Follow-up &amp; coins.
         </p>
-        <p className="hs-sub">
-          Get Hands-On: Learn, Teach and Propagate the HOMA Muddu&apos;s Methods
-        </p>
-        <ol className="hs-steps">
-          {STEPS.map((s) => (
+        <ol className="hs-home-steps">
+          {HOME_STEPS.map((s) => (
             <li key={s.num} className="hs-step">
-              {s.img ? (
-                <div className="hs-step-img">
-                  <Image
-                    src={s.img}
-                    alt={s.imgAlt ?? ""}
-                    fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 20vw"
-                    className="hs-step-photo"
-                    loading="lazy"
-                  />
-                </div>
-              ) : null}
               <span className="hs-step-n" aria-hidden="true">{s.num}</span>
               <div className="hs-step-t">{s.title}</div>
               <div className="hs-step-d">{s.desc}</div>
@@ -212,14 +218,6 @@ export function HowItWorks() {
             <Link href="/packages" className="hs-btn hs-btn-ghost">
               Packages &amp; plans
             </Link>
-            <a
-              href={WA_INTERESTED}
-              className="hs-btn hs-btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              I&apos;m interested — WhatsApp
-            </a>
           </div>
         </div>
       </div>
@@ -452,6 +450,9 @@ const CSS = `
 .hs-step-n{width:40px;height:40px;border-radius:999px;background:#0f172a;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .hs-step-t{font-weight:700;font-size:16px;margin-bottom:6px;color:#0f172a}
 .hs-step-d{color:#64748b;font-size:14px;line-height:1.55}
+.hs-home-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;max-width:100%}
+@media (min-width:600px){.hs-home-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.hs-home-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 .hs-waist-strip-wrap{margin:28px auto 0;max-width:100%;text-align:center}
 .hs-waist-slogan{margin:0 0 8px;font-size:clamp(16px,2.5vw,18px);font-weight:800;color:#0f172a;line-height:1.35}
 .hs-waist-deck{margin:0 0 16px;font-size:13px;line-height:1.5;color:#64748b;max-width:520px;margin-left:auto;margin-right:auto}
